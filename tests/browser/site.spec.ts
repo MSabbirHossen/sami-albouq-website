@@ -130,3 +130,18 @@ test('names the lab folder', async ({ page }) => {
   await page.getByLabel('Chapter', { exact: true }).selectOption('3');
   await expect(page.getByText('ch03_OmarAli.zip')).toBeVisible();
 });
+
+test('keeps an answer for each question and opens its solution', async ({ page }) => {
+  await page.goto(`${course}/practice/java-basics`);
+  const answer = page.getByLabel('Your answer');
+  await answer.fill('my answer');
+  await expect(page.getByRole('heading', { name: 'Solution' })).toBeHidden();
+  await page.getByRole('button', { name: 'Show solution' }).click();
+  await expect(page.getByRole('heading', { name: 'Solution' })).toBeVisible();
+  await expect(page.getByText('1 of 6 solutions opened')).toBeVisible();
+  await page.getByRole('button', { name: 'Next question' }).click();
+  await expect(answer).toHaveValue('');
+  await expect(page.getByRole('heading', { name: 'Solution' })).toBeHidden();
+  await page.getByRole('button', { name: /^1/ }).click();
+  await expect(answer).toHaveValue('my answer');
+});
