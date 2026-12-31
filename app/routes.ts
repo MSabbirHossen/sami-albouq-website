@@ -1,9 +1,5 @@
 import { index, layout, prefix, type RouteConfig, route } from '@react-router/dev/routes';
 
-/* Pages that are not built yet share one file. Their titles are in page-titles.ts.
-   When a page is built, give it its own file here and remove its title there. */
-const soon = (path: string, id: string) => route(path, 'routes/coming.tsx', { id });
-
 export default [
   layout('routes/student-layout.tsx', [
     index('routes/home.tsx'),
@@ -33,29 +29,33 @@ export default [
 
   ...prefix('admin', [
     layout('routes/auth-layout.tsx', [
-      soon('login', 'admin-login'),
-      soon('reset', 'admin-reset'),
-      soon('new-password', 'admin-new-password'),
-      soon('signed-out', 'admin-signed-out'),
+      route('login', 'routes/admin/login.tsx'),
+      route('reset', 'routes/admin/reset.tsx'),
+      route('new-password', 'routes/admin/new-password.tsx'),
+      route('signed-out', 'routes/admin/signed-out.tsx'),
     ]),
+    route('sign-out', 'routes/admin/sign-out.ts'),
     layout('routes/admin-layout.tsx', [
-      index('routes/coming.tsx', { id: 'admin' }),
-      soon('courses', 'admin-courses'),
-      soon('courses/programming', 'admin-course'),
-      soon('content', 'admin-content'),
-      soon('content/upload', 'admin-upload'),
-      soon('chapters', 'admin-chapters'),
-      soon('schedule', 'admin-schedule'),
-      soon('practice', 'admin-practice'),
-      soon('evaluation', 'admin-evaluation'),
-      soon('project', 'admin-project'),
-      soon('syllabus', 'admin-syllabus'),
-      soon('graduation', 'admin-graduation'),
-      soon('announcements', 'admin-announcements'),
-      soon('about', 'admin-about'),
-      soon('files', 'admin-files'),
-      soon('trash', 'admin-trash'),
-      soon('settings', 'admin-settings'),
+      index('routes/admin/overview.tsx'),
+      route('courses', 'routes/admin/courses.tsx'),
+      route('courses/:id', 'routes/admin/course.tsx'),
+      route('content', 'routes/admin/content.tsx'),
+      route('content/upload', 'routes/admin/upload.tsx'),
+      route('content/upload-file', 'routes/admin/upload-file.ts'),
+      route('chapters', 'routes/admin/chapters.tsx'),
+      route('schedule', 'routes/admin/schedule.tsx'),
+      route('practice', 'routes/admin/practice.tsx'),
+      route('practice/:id', 'routes/admin/question.tsx'),
+      route('evaluation', 'routes/admin/evaluation.tsx'),
+      route('project', 'routes/admin/project.tsx'),
+      route('syllabus', 'routes/admin/syllabus.tsx'),
+      route('graduation', 'routes/admin/graduation.tsx'),
+      route('announcements', 'routes/admin/announcements.tsx'),
+      route('announcements/:id', 'routes/admin/announcement.tsx'),
+      route('about', 'routes/admin/about.tsx'),
+      route('files', 'routes/admin/files.tsx'),
+      route('trash', 'routes/admin/trash.tsx'),
+      route('settings', 'routes/admin/settings.tsx'),
     ]),
   ]),
 
