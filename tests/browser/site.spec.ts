@@ -52,3 +52,11 @@ test('forwards old addresses and keeps the part after #', async ({ page, request
   await page.goto('/prog.html#submission-instructions');
   await expect(page).toHaveURL(`${course}#submission-instructions`);
 });
+
+test('keeps visitors out of the admin panel', async ({ page, request }) => {
+  await page.goto('/admin/settings');
+  await expect(page).toHaveURL('/admin/login');
+  // The same check when the browser asks for the page's data only.
+  const data = await request.get('/admin/settings.data', { maxRedirects: 0 });
+  expect(await data.text()).toContain('/admin/login');
+});
