@@ -4,8 +4,14 @@ import { Mark } from '~/components/logo';
 export default function AuthLayout() {
   return (
     <div className="flex min-h-dvh flex-wrap">
-      <header className="flex-[1_1_380px] bg-palm p-[clamp(28px,5vw,64px)] text-white">
-        <p className="flex flex-col items-start gap-[.6em] text-[clamp(28px,3.4vw,44px)]/[1.15] font-medium tracking-[-0.02em]">
+      <header
+        className="flex-[1_1_380px] bg-palm p-[clamp(28px,5vw,64px)] text-white"
+        data-logo-area
+      >
+        <p
+          data-logo
+          className="flex flex-col items-start gap-[.6em] text-[clamp(28px,3.4vw,44px)]/[1.15] font-medium tracking-[-0.02em]"
+        >
           <Mark className="h-[2em]" />
           Dr. Sami Albouq
         </p>
