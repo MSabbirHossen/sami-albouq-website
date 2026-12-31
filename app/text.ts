@@ -61,3 +61,13 @@ export function labFolder(chapter: number, fullName: string): string {
     .join('');
   return `ch${String(chapter).padStart(2, '0')}_${name || 'FirstLast'}`;
 }
+
+/* "Chapters 4 to 8 have no practice yet." */
+export function missingChapters(numbers: number[]): string {
+  if (!numbers.length) return '';
+  if (numbers.length === 1) return `Chapter ${numbers[0]} has no practice yet.`;
+  const last = numbers[numbers.length - 1];
+  const run = last - numbers[0] === numbers.length - 1 && numbers.length > 2;
+  const names = run ? `${numbers[0]} to ${last}` : `${numbers.slice(0, -1).join(', ')} and ${last}`;
+  return `Chapters ${names} have no practice yet.`;
+}

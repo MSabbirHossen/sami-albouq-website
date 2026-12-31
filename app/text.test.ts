@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { countLabels, fileMeta, labFolder, readSteps } from './text';
+import { countLabels, fileMeta, labFolder, missingChapters, readSteps } from './text';
 
 test('counts questions behind labels', () => {
   expect(countLabels(['1–6', '7', '8–12', '13', '14–18', '19–24', '25–30'])).toBe(30);
@@ -27,4 +27,11 @@ test('describes a file', () => {
 test('names the lab folder', () => {
   expect(labFolder(2, ' sami  Albouq ')).toBe('ch02_SamiAlbouq');
   expect(labFolder(10, '')).toBe('ch10_FirstLast');
+});
+
+test('names the chapters without practice', () => {
+  expect(missingChapters([])).toBe('');
+  expect(missingChapters([8])).toBe('Chapter 8 has no practice yet.');
+  expect(missingChapters([4, 5, 6, 7, 8])).toBe('Chapters 4 to 8 have no practice yet.');
+  expect(missingChapters([2, 5])).toBe('Chapters 2 and 5 have no practice yet.');
 });
