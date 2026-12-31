@@ -120,6 +120,16 @@
   }
 }
 
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-palm);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  color: var(--color-palm);
+  background: var(--color-white);
+}
+
 /* How far an upload is. */
 .bar {
   appearance: none;
