@@ -1,6 +1,7 @@
 import { env } from 'cloudflare:workers';
 import { betterAuth } from 'better-auth';
 import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { eq } from 'drizzle-orm';
 import { data, redirect } from 'react-router';
 import { db } from './db.server';
 import { sendResetLink } from './email.server';
@@ -90,4 +91,24 @@ export async function signIn(request: Request, email: string, password: string, 
 export async function signOut(request: Request) {
   const { cookies } = await call(request, '/sign-out', {});
   throw redirect('/admin/signed-out', withCookies(cookies));
+}
+
+/* Never says whether the email is right. The first link also creates the account. */
+export async function requestReset(request: Request, email: string) {
+  const address = email.trim().toLowerCase();
+  if (address === adminEmail()) {
+    const [known] = await db.select().from(schema.user).where(eq(schema.user.email, address));
+    const now = new Date();
+    if (!known) {
+      await db.insert(schema.user).values({
+        id: crypto.randomUUID(),
+        name: 'Admin',
+        email: address,
+        createdAt: now,
+        updatedAt: now,
+      });
+    }
+  }
+  const { status } = await call(request, '/request-password-reset', { email: address });
+  return status === 429 ? TOO_OFTEN : null;
 }
