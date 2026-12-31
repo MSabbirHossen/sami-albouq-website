@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Reset password | Design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<aside class="demo" aria-label="About this preview"><p>Design proposal, not the official site. Nothing you type here is saved or sent.</p><nav aria-label="Preview"><a href="../../proposal/">Proposal and plan</a><a href="../../">Student site</a><a href="../login/">Admin panel</a></nav></aside>
+<template id="view">
+<div class="div-4"><div class="div-29"><p class="p-15">Dr. Sami Albouq</p><p class="p-16">Site admin</p></div><main class="main-4"><div class="div-30"><h1 class="h1-1">Reset your password</h1><template data-if="asking"><p class="in p-57">Enter your email and you will get a link to choose a new password.</p><form class="form-2" data-on-submit="save" novalidate="true"><div><label class="label-1" for="em">Email</label><input class="input-1" id="em" type="email" value="{{email}}" data-on-input="setEmail"></div>
+<template data-if="err"><p class="p-17" role="alert">{{err}}</p></template>
+<button class="button-1" type="submit">Send reset link</button></form></template><template data-if="sent"><p class="in p-58" role="status">If {{email}} is the admin email, a reset link is on its way. It works for one hour.</p><a class="a-25" href="../new-password/">See the page the link opens</a></template><a class="a-36" href="../login/">Back to sign in</a></div></main></div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/pages/AdminReset.js"></script>
+</body>
+</html>
