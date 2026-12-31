@@ -1,5 +1,5 @@
 import { env } from 'cloudflare:workers';
-import { and, eq, lt } from 'drizzle-orm';
+import { and, eq, isNotNull, lt } from 'drizzle-orm';
 import { db } from '~/db.server';
 import * as schema from '~/schema';
 import { extension } from '~/text';
@@ -61,4 +61,49 @@ export async function eraseExpired() {
     db.delete(question).where(lt(question.deletedAt, limit)),
     db.delete(announcement).where(lt(announcement.deletedAt, limit)),
   ]);
+}
+
+export async function listDeleted() {
+  const { file, question, announcement, chapter, practiceSet } = schema;
+  const daysLeft = (at: Date | null) =>
+    Math.max(1, Math.ceil(((at?.getTime() ?? 0) + KEEP_DAYS * DAY - Date.now()) / DAY));
+  const [files, questions, announcements] = await Promise.all([
+    db
+      .select({ item: file, chapter: chapter.position })
+      .from(file)
+      .leftJoin(chapter, eq(file.chapterId, chapter.id))
+      .where(isNotNull(file.deletedAt)),
+    db
+      .select({ item: question, chapter: chapter.position })
+      .from(question)
+      .innerJoin(practiceSet, eq(question.setId, practiceSet.id))
+      .innerJoin(chapter, eq(practiceSet.chapterId, chapter.id))
+      .where(isNotNull(question.deletedAt)),
+    db.select().from(announcement).where(isNotNull(announcement.deletedAt)),
+  ]);
+  return [
+    ...files.map(({ item, chapter }) => ({
+      kind: 'file' as const,
+      id: item.id,
+      name: item.fileName ? `${item.name} (${item.fileName})` : item.name,
+      what: chapter ? `File in chapter ${chapter}` : 'File in submitting labs',
+      at: item.deletedAt,
+    })),
+    ...questions.map(({ item, chapter }) => ({
+      kind: 'question' as const,
+      id: String(item.id),
+      name: item.title,
+      what: `Practice question in chapter ${chapter}`,
+      at: item.deletedAt,
+    })),
+    ...announcements.map((item) => ({
+      kind: 'announcement' as const,
+      id: String(item.id),
+      name: item.title,
+      what: 'Announcement',
+      at: item.deletedAt,
+    })),
+  ]
+    .sort((a, b) => Number(b.at) - Number(a.at))
+    .map(({ at, ...one }) => ({ ...one, days: daysLeft(at) }));
 }
