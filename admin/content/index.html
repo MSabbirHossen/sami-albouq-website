@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Course content | Design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<aside class="demo" aria-label="About this preview"><p>Design proposal, not the official site. Nothing you type here is saved or sent.</p><nav aria-label="Preview"><a href="../../proposal/">Proposal and plan</a><a href="../../">Student site</a><a href="../login/">Admin panel</a></nav></aside>
+<template id="view">
+<div class="div-4"><nav aria-label="Admin" class="wide nav-3">
+<div class="div-5"><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></div>
+<a class="a-1" href="../">Overview</a>
+<a class="a-1" href="../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-7" href="./" aria-current="page">Course content</a>
+<a class="a-1" href="../chapters/">Chapters</a>
+<a class="a-1" href="../schedule/">Schedule</a>
+<a class="a-1" href="../practice/">Practice</a>
+<a class="a-1" href="../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../project/">Project</a>
+<a class="a-1" href="../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-1" href="../graduation/">Graduation projects</a>
+<a class="a-1" href="../announcements/">Announcements</a>
+<a class="a-1" href="../about/">About page</a>
+<a class="a-1" href="../files/">Files</a>
+<a class="a-1" href="../trash/">Deleted items</a>
+<a class="a-1" href="../settings/">Settings</a>
+<a class="a-8" href="../../">View student site</a>
+<a class="a-9" href="../signed-out/">Sign out</a>
+</nav>
+<div class="small div-6"><details><summary class="summary-2"><span><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></span><span class="span-5">Menu</span></summary><nav class="nav-4" aria-label="Admin menu">
+<a class="a-1" href="../">Overview</a>
+<a class="a-1" href="../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-7" href="./" aria-current="page">Course content</a>
+<a class="a-1" href="../chapters/">Chapters</a>
+<a class="a-1" href="../schedule/">Schedule</a>
+<a class="a-1" href="../practice/">Practice</a>
+<a class="a-1" href="../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../project/">Project</a>
+<a class="a-1" href="../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-1" href="../graduation/">Graduation projects</a>
+<a class="a-1" href="../announcements/">Announcements</a>
+<a class="a-1" href="../about/">About page</a>
+<a class="a-1" href="../files/">Files</a>
+<a class="a-1" href="../trash/">Deleted items</a>
+<a class="a-1" href="../settings/">Settings</a>
+<a class="a-8" href="../../">View student site</a>
+<a class="a-9" href="../signed-out/">Sign out</a>
+</nav></details></div>
+<main class="main-2">
+<div class="div-7"><h1 class="h1-1">Programming Fundamentals</h1><div class="div-14"><a class="a-13" href="upload/">Upload several files</a><button class="button-1" data-on-click="add">Add file to chapter {{cn}}</button></div></div>
+<div class="div-36">
+<div class="div-114">
+<template data-for="chapters" data-as="c"><section class="section-7">
+<button class="button-14" data-on-click="c.toggle" aria-expanded="{{c.open}}"><span class="span-36">{{c.n}}</span><span class="span-37">{{c.title}}</span><span class="span-38">{{c.count}}</span></button>
+<div class="fold" data-open="{{c.open}}"><div><div class="div-115"><template data-for="c.files" data-as="f"><button data-on-click="f.pick" aria-pressed="{{f.on}}" style="display: flex; justify-content: space-between; gap: 12px; width: 100%; text-align: left; border: 0; border-radius: 10px; padding: 12px; background: {{f.bg}}"><span class="span-2">{{f.name}}</span><span style="background: {{f.tag}}; padding: 3px 10px; display: inline-block; border-radius: 14px">{{f.state}}</span></button></template></div></div></div>
+</section></template>
+</div>
+<form class="form-4" data-on-submit="save">
+<h2 class="h2-13">Edit file</h2>
+<div class="swap" style="animation-name: {{sw}}; display: flex; flex-direction: column; gap: 18px">
+<div><label class="label-1" for="nm">Name students see</label><input class="input-1" id="nm" value="{{sel.name}}" data-on-input="setName"></div>
+<div><label class="label-1" for="ty">Type</label><select class="select-1" id="ty" value="{{sel.type}}" data-on-change="setType"><option>Slides</option><option>Lab</option></select></div>
+<div><label class="label-1" for="up">File</label><div class="div-116"><strong class="strong-7">{{sel.file}}</strong><p class="p-64">Drop a PDF or PowerPoint here, or choose one. The old file is replaced and the link stays the same.</p><input class="input-3" id="up" type="file" accept=".pdf,.ppt,.pptx,.zip" data-on-change="setFile"></div></div>
+<fieldset class="fieldset-1"><legend class="legend-1">Who can see it</legend>
+<label class="label-2"><input class="input-2" type="radio" name="vis" checked="{{sel.pub}}" data-on-change="publish">Students can see it</label>
+<label class="label-2"><input class="input-2" type="radio" name="vis" checked="{{sel.hid}}" data-on-change="hide">Hidden, only you can see it</label></fieldset>
+</div>
+<div class="div-37"><button class="button-1" type="submit">Save changes</button><a class="a-38" href="../../examples/delete-file/">Delete file</a><span class="span-8" role="status">{{msg}}</span></div>
+</form>
+</div>
+</main></div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/pages/AdminContent.js"></script>
+</body>
+</html>
