@@ -189,3 +189,30 @@ test('sends the security headers', async ({ request }) => {
   expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
   expect(headers['x-content-type-options']).toBe('nosniff');
 });
+
+test('page loader runs once per visit and then gets out of the way', async ({
+  browser,
+  baseURL,
+}) => {
+  const page = await browser.newPage({ baseURL });
+  const problems: string[] = [];
+  page.on('pageerror', (error) => problems.push(error.message));
+  await page.goto('/', { waitUntil: 'commit' });
+  const loader = page.locator('.loader');
+  await expect(loader).toBeVisible();
+  await expect(loader).toHaveCount(0);
+  await page.reload();
+  await expect(loader).toHaveCount(0);
+
+  // A slow page brings it back.
+  await page.route('**/contact.data*', async (route) => {
+    await new Promise((done) => setTimeout(done, 1200));
+    await route.continue();
+  });
+  await page.getByRole('link', { name: 'Contact', exact: true }).click();
+  await expect(loader).toBeVisible();
+  await expect(page).toHaveURL('/contact');
+  await expect(loader).toHaveCount(0);
+  expect(problems).toEqual([]);
+  await page.close();
+});
