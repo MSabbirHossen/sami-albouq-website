@@ -23,3 +23,5 @@ a,button,summary,input,select,textarea{transition:background-color .2s ease,colo
 @view-transition{navigation:auto}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
 @media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+.demo{background:#D5E6DE;color:#12241E;font:400 15px/1.5 'Readex Pro',sans-serif;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 24px;padding:10px 24px}
+.demo p{margin:0}.demo nav{display:flex;flex-wrap:wrap;gap:4px 20px}
