@@ -29,3 +29,24 @@ export function readSteps(text: string): Steps {
   const [head, ...rest] = rows.map((row) => [...row, ...Array(width - row.length).fill('')]);
   return { head, rows: rest };
 }
+
+const KINDS: Record<string, string> = {
+  pdf: 'PDF',
+  ppt: 'PowerPoint',
+  pptx: 'PowerPoint',
+  zip: 'ZIP',
+};
+
+export const extension = (fileName: string): string =>
+  /\.([a-z0-9]+)$/i.exec(fileName)?.[1].toLowerCase() ?? '';
+
+export function fileSize(bytes: number): string {
+  const mb = bytes / 1_048_576;
+  if (mb >= 1) return `${mb >= 10 ? Math.round(mb) : Number(mb.toFixed(1))} MB`;
+  return `${Math.max(1, Math.round(bytes / 1024))} KB`;
+}
+
+export function fileMeta(file: { fileName: string; size: number }): string {
+  const kind = KINDS[extension(file.fileName)] ?? 'File';
+  return file.size ? `${kind}, ${fileSize(file.size)}` : kind;
+}
