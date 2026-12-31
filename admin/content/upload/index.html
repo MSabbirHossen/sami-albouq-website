@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Upload files | Design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../../assets/site.css">
+</head>
+<body>
+<aside class="demo" aria-label="About this preview"><p>Design proposal, not the official site. Nothing you type here is saved or sent.</p><nav aria-label="Preview"><a href="../../../proposal/">Proposal and plan</a><a href="../../../">Student site</a><a href="../../login/">Admin panel</a></nav></aside>
+<template id="view">
+<div class="div-4"><nav aria-label="Admin" class="wide nav-3">
+<div class="div-5"><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></div>
+<a class="a-1" href="../../">Overview</a>
+<a class="a-1" href="../../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-7" href="../" aria-current="page">Course content</a>
+<a class="a-1" href="../../chapters/">Chapters</a>
+<a class="a-1" href="../../schedule/">Schedule</a>
+<a class="a-1" href="../../practice/">Practice</a>
+<a class="a-1" href="../../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../../project/">Project</a>
+<a class="a-1" href="../../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-1" href="../../graduation/">Graduation projects</a>
+<a class="a-1" href="../../announcements/">Announcements</a>
+<a class="a-1" href="../../about/">About page</a>
+<a class="a-1" href="../../files/">Files</a>
+<a class="a-1" href="../../trash/">Deleted items</a>
+<a class="a-1" href="../../settings/">Settings</a>
+<a class="a-8" href="../../../">View student site</a>
+<a class="a-9" href="../../signed-out/">Sign out</a>
+</nav>
+<div class="small div-6"><details><summary class="summary-2"><span><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></span><span class="span-5">Menu</span></summary><nav class="nav-4" aria-label="Admin menu">
+<a class="a-1" href="../../">Overview</a>
+<a class="a-1" href="../../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-7" href="../" aria-current="page">Course content</a>
+<a class="a-1" href="../../chapters/">Chapters</a>
+<a class="a-1" href="../../schedule/">Schedule</a>
+<a class="a-1" href="../../practice/">Practice</a>
+<a class="a-1" href="../../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../../project/">Project</a>
+<a class="a-1" href="../../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-1" href="../../graduation/">Graduation projects</a>
+<a class="a-1" href="../../announcements/">Announcements</a>
+<a class="a-1" href="../../about/">About page</a>
+<a class="a-1" href="../../files/">Files</a>
+<a class="a-1" href="../../trash/">Deleted items</a>
+<a class="a-1" href="../../settings/">Settings</a>
+<a class="a-8" href="../../../">View student site</a>
+<a class="a-9" href="../../signed-out/">Sign out</a>
+</nav></details></div>
+<main class="main-2"><a class="a-6" href="../">Course content</a><div class="div-7"><div class="div-8"><h1 class="h1-1">Upload files</h1></div></div>
+<div class="div-54"><label class="label-5" for="fs">Drop files here, or choose them</label><p class="p-26">PDF, PowerPoint or ZIP, up to 25 MB each</p><input class="input-3" id="fs" type="file" multiple="{{true}}" accept=".pdf,.ppt,.pptx,.zip" data-on-change="pick"></div>
+<section class="section-1"><h2 class="h2-5">Files in this upload</h2><template data-for="rows" data-as="r"><div class="div-55"><div class="div-56"><strong class="strong-7">{{r.f}}</strong><br><span style="color: {{r.c}}">{{r.s}}</span><template data-if="r.p"><div class="div-57" role="progressbar" aria-label="Upload progress" aria-valuenow="{{r.p}}"><div style="height: 8px; width: {{r.pw}}; background: #0B4F3F; border-radius: 999px"></div></div></template></div><select class="select-2" aria-label="Chapter" value="{{r.ch}}" data-on-change="r.setCh"><option value="1">Chapter 1</option><option value="2">Chapter 2</option><option value="3">Chapter 3</option><option value="4">Chapter 4</option><option value="5">Chapter 5</option><option value="6">Chapter 6</option><option value="7">Chapter 7</option><option value="8">Chapter 8</option></select><select class="select-3" aria-label="Type" value="{{r.ty}}" data-on-change="r.setTy"><option>Slides</option><option>Lab</option></select><button class="button-2" data-on-click="r.rm">Remove</button></div></template></section>
+<div class="div-16"><button class="button-1" data-on-click="pub">Show to students</button><button class="button-2" data-on-click="hid">Keep hidden for now</button><span class="span-8" role="status">{{msg}}</span></div>
+</main></div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script src="../../../assets/app.js"></script>
+<script src="../../../assets/pages/AdminUpload.js"></script>
+</body>
+</html>
