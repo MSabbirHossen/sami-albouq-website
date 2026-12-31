@@ -72,3 +72,15 @@ test('asks before leaving with unsaved changes', async () => {
   await student.reload();
   await expect(student.getByRole('heading', { level: 1 })).toHaveText('Shop system');
 });
+
+test('a failed save keeps what was typed', async () => {
+  await open('/admin/project');
+  await page.getByLabel('Title').fill('Typed offline');
+  await page.route('**/project.data*', (route) => route.abort());
+  await page.getByRole('button', { name: 'Save project' }).click();
+  await expect(page.getByRole('alert')).toContainText('Not saved');
+  await expect(page.getByLabel('Title')).toHaveValue('Typed offline');
+  await page.unroute('**/project.data*');
+  await page.getByRole('button', { name: 'Save project' }).click();
+  await saved('Project saved');
+});
