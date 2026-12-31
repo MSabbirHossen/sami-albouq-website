@@ -167,3 +167,11 @@ test('main pages work without JavaScript', async ({ browser, baseURL }) => {
   await expect(page.getByRole('link', { name: 'Loops Chapter 5' })).toBeVisible();
   await page.close();
 });
+
+test('files: opens a known one and explains a missing one', async ({ page, request }) => {
+  const file = await request.get('/files/sample-folder', { maxRedirects: 0 });
+  expect(file.headers().location).toContain('https://www.dropbox.com/');
+  expect((await page.goto('/files/nothing'))?.status()).toBe(404);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('This file is not available');
+  await checkPage(page);
+});
