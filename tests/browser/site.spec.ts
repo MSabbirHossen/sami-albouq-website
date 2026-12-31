@@ -123,3 +123,10 @@ test('home page shows the topic of the chosen weeks', async ({ page }) => {
   await page.getByRole('button', { name: 'Back to the start' }).click();
   await expect(title).toHaveText('Introduction to Computers, Programs, and Java');
 });
+
+test('names the lab folder', async ({ page }) => {
+  await page.goto(course);
+  await page.getByLabel('First and last name').fill('omar ali');
+  await page.getByLabel('Chapter', { exact: true }).selectOption('3');
+  await expect(page.getByText('ch03_OmarAli.zip')).toBeVisible();
+});
