@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Home | Design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="./assets/site.css">
+</head>
+<body>
+<aside class="demo" aria-label="About this preview"><p>Design proposal, not the official site.</p><nav aria-label="Preview"><a href="./proposal/">Proposal and plan</a><a href="./">Student site</a><a href="admin/login/">Admin panel</a></nav></aside>
+<template id="view">
+<div class="div-81">
+<header class="header-3">
+<div class="div-2">
+<a class="a-11" href="./">Dr. Sami Albouq</a>
+<nav aria-label="Main" class="wide nav-1">
+<a class="a-2" href="courses/">Courses</a>
+<a class="a-2" href="graduation/1/">Graduation projects</a>
+<a class="a-2" href="announcements/">Announcements</a>
+<a class="a-2" href="about/">About</a>
+<a class="a-2" href="contact/">Contact</a>
+<a class="a-2" href="search/">Search</a>
+</nav>
+<details class="small"><summary class="summary-1">Menu</summary>
+<nav class="nav-2" aria-label="Main menu">
+<a class="a-12" href="courses/">Courses</a>
+<a class="a-3" href="graduation/1/">Graduation projects</a>
+<a class="a-3" href="announcements/">Announcements</a>
+<a class="a-3" href="about/">About</a>
+<a class="a-3" href="contact/">Contact</a>
+<a class="a-3" href="search/">Search</a>
+</nav></details>
+</div>
+<div class="div-82">
+<template data-for="heroes" data-as="h">
+<div style="grid-area: 1 / 1; min-width: 0; visibility: {{h.vis}}; opacity: {{h.op}}; transition: {{h.tr}}; display: flex; flex-wrap: wrap; gap: 32px 64px; align-items: flex-start; align-content: flex-start">
+<div class="div-83">
+<p class="p-48">Programming Fundamentals, {{h.when}}</p>
+<h1 class="h1-13">{{h.title}}</h1>
+<template data-if="h.due"><p class="p-49">{{h.due}}</p></template>
+</div>
+<div class="div-84">
+<template data-for="h.files" data-as="f">
+<a class="a-33" href="{{f.href}}"><span class="span-2">{{f.name}}</span><span class="span-3">{{f.meta}}</span></a>
+</template>
+<template data-if="h.empty"><p class="p-50">{{h.empty}}</p></template>
+</div>
+</div>
+</template>
+</div>
+</header>
+<section class="section-21" aria-label="Semester">
+<div class="div-85">
+<div class="div-86">
+<h2 class="h2-14">The semester, week by week</h2>
+<button data-on-click="reset" style="visibility: {{away}}; border: 1px solid #0B4F3F; background: transparent; color: #0B4F3F; border-radius: 10px; padding: 10px 16px">Back to this week</button>
+</div>
+<div class="div-87">
+<template data-for="chapters" data-as="c">
+<button data-on-click="c.pick" aria-pressed="{{c.on}}" style="flex: {{c.grow}} 1 {{c.basis}}; min-width: 0; min-height: 138px; box-sizing: border-box; text-align: left; border: 0; border-radius: 14px; padding: 14px 10px; display: flex; flex-direction: column; gap: 6px; background: {{c.bg}}; color: {{c.fg}}">
+<span class="span-33">{{c.weeks}}</span>
+<span class="span-19">{{c.short}}</span>
+<template data-if="c.flag"><span class="span-34">{{c.flag}}</span></template>
+</button>
+</template>
+</div>
+</div>
+</section>
+<main class="main-7">
+<section class="section-22" id="courses">
+<div class="div-11">
+<h2 class="h2-22">Programming Fundamentals</h2>
+<p class="p-51">Problem solving in Java: selections, loops, methods and arrays.</p>
+</div>
+<div class="div-88">
+<a class="a-19" href="courses/programming/"><strong class="strong-1">Course materials</strong><br><span class="span-1">Slides, labs and practice for each chapter</span></a>
+<a class="a-19" href="courses/programming/schedule/"><strong class="strong-1">Schedule</strong><br><span class="span-1">16 weeks, 4 assignments, 2 exams</span></a>
+<a class="a-19" href="courses/programming/lab-evaluation/"><strong class="strong-1">Lab evaluation</strong><br><span class="span-1">The 11 points your lab is marked on</span></a>
+<a class="a-19" href="courses/programming/project/"><strong class="strong-1">Project</strong><br><span class="span-1">Grocery store payment system</span></a>
+</div>
+</section>
+<section class="section-23">
+<h2 class="h2-14"><a href="courses/web/">Web Application Development</a></h2>
+<p class="p-12">Materials will appear here when the course opens.</p>
+</section>
+<section class="section-24" id="graduation">
+<h2 class="h2-23">Graduation projects</h2>
+<div class="div-89">
+<a class="a-24" href="graduation/1/"><strong class="strong-5">Project 1: analysis and design</strong><br><span class="span-24">Identify the problem, gather requirements and present the first design proposal.</span></a>
+<a class="a-24" href="graduation/2/"><strong class="strong-5">Project 2: build and defend</strong><br><span class="span-24">Implement the system, test it and defend the finished thesis.</span></a>
+</div>
+</section>
+</main>
+<footer class="footer-1" id="contact">
+<div class="div-90">
+<div class="div-46"><strong class="strong-1">Dr. Sami Albouq</strong><br>Associate Professor, Computer Science<br>Islamic University of Madinah</div>
+<div class="div-46"><strong class="strong-1">Office hours</strong><br>Tuesday, 10:00 AM to 12:00 PM<br>Room 303, College of Computer and Information Systems<br><a class="a-6" href="contact/">Contact details</a></div>
+<div class="div-91"><strong class="strong-1">Email</strong><br><a class="a-6" href="mailto:salbouq@iu.edu.sa">salbouq@iu.edu.sa</a></div>
+</div>
+</footer>
+</div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script src="./assets/app.js"></script>
+<script src="./assets/pages/Main.js"></script>
+</body>
+</html>
