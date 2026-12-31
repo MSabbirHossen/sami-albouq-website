@@ -145,3 +145,16 @@ test('keeps an answer for each question and opens its solution', async ({ page }
   await page.getByRole('button', { name: /^1/ }).click();
   await expect(answer).toHaveValue('my answer');
 });
+
+test('search finds things while typing, and links open the right question', async ({ page }) => {
+  await page.goto('/search');
+  await page.getByRole('searchbox').pressSequentially('triangle');
+  await expect(page).toHaveURL('/search?q=triangle');
+  await page
+    .getByRole('link', { name: /growing triangle/i })
+    .first()
+    .click();
+  await expect(page.getByRole('heading', { level: 2, name: /growing triangle/i })).toBeVisible();
+  await page.goto('/search?q=zzzz');
+  await expect(page.getByRole('status')).toHaveText('Nothing matches "zzzz".');
+});
