@@ -1,5 +1,6 @@
-import { useEffect, useRef, useState } from 'react';
-import { useFetcher } from 'react-router';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { useBeforeUnload, useBlocker, useFetcher } from 'react-router';
+import { Dialog } from './dialog';
 import type { Result } from './result';
 
 /* The state of one form: what is typed, whether it is saved, and what the server said. */
@@ -61,5 +62,61 @@ export function Answer({ editor }: { editor: Editor }) {
         </span>
       )}
     </>
+  );
+}
+
+/* Asks before leaving with unsaved changes. "what" completes "Save your changes to …?" */
+export function LeaveGuard({
+  editor,
+  what,
+  onSave,
+}: {
+  editor: Editor;
+  what: string;
+  onSave: () => void;
+}) {
+  const { dirty, busy, answer } = editor;
+  const [saving, setSaving] = useState(false);
+  const blocker = useBlocker(
+    ({ currentLocation, nextLocation }) =>
+      dirty && currentLocation.pathname !== nextLocation.pathname,
+  );
+  useBeforeUnload(
+    useCallback(
+      (event) => {
+        if (dirty) event.preventDefault();
+      },
+      [dirty],
+    ),
+  );
+  useEffect(() => {
+    if (!saving || busy || !answer) return;
+    setSaving(false);
+    if (blocker.state !== 'blocked') return;
+    if (answer.ok) blocker.proceed();
+    else blocker.reset(); // stay, so the reason can be read and fixed
+  }, [saving, busy, answer, blocker]);
+
+  if (blocker.state !== 'blocked') return null;
+  return (
+    <Dialog title={`Save your changes to ${what}?`} onClose={() => blocker.reset()}>
+      <p className="mb-6">If you leave without saving, your changes are lost.</p>
+      <div className="flex flex-wrap gap-3">
+        <button
+          className="button"
+          type="button"
+          disabled={saving}
+          onClick={() => {
+            setSaving(true);
+            onSave();
+          }}
+        >
+          Save
+        </button>
+        <button className="button quiet" type="button" onClick={() => blocker.proceed()}>
+          Leave without saving
+        </button>
+      </div>
+    </Dialog>
   );
 }
