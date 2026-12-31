@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
-import { pdf, SESSION } from './admin-session';
-import { checkPage, skipLoader } from './check-page';
+import { email, newPassword, pdf, SESSION } from './admin-session';
+import { checkPage, phone, skipLoader } from './check-page';
 
 /* One story, in order: the tests share one signed-in page and one database. */
 test.describe.configure({ mode: 'serial' });
@@ -259,4 +259,26 @@ test('closing the site hides it from students, not from the admin', async () => 
   await page.getByRole('button', { name: 'Save settings' }).click();
   await saved('Settings saved');
   expect((await student.goto('/'))?.status()).toBe(200);
+});
+
+test('phone menu works, and signing out ends the session', async () => {
+  // A session of its own: signing out here must not sign out the other tests.
+  await page.context().clearCookies();
+  await open('/admin/login');
+  await page.getByLabel('Email').fill(email);
+  await page.getByLabel('Password').fill(newPassword);
+  await page.getByRole('button', { name: 'Sign in' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Overview');
+  await page.setViewportSize(phone);
+  await open('/admin');
+  const menu = page.getByRole('navigation', { name: 'Admin menu' });
+  await page.locator('summary').click();
+  await menu.getByRole('link', { name: 'Settings' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
+  await expect(menu).toBeHidden();
+  await page.locator('summary').click();
+  await menu.getByRole('button', { name: 'Sign out' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('You are signed out');
+  await page.goto('/admin');
+  await expect(page).toHaveURL('/admin/login');
 });
