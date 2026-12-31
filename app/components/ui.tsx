@@ -34,3 +34,13 @@ export function Fold({ open, children }: { open: boolean; children: ReactNode })
     </div>
   );
 }
+
+/* Code and wide tables scroll inside themselves, also with the arrow keys. */
+export function Code({ children, output }: { children: string; output?: boolean }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard scroll it
+    <pre className={output ? 'output' : 'code'} tabIndex={0}>
+      {children}
+    </pre>
+  );
+}
