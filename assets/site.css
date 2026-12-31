@@ -19,3 +19,7 @@ a,button,summary,input,select,textarea{transition:background-color .2s ease,colo
 .t tbody th{font-weight:500}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%;min-width:560px;text-align:left}
 .t.fit{min-width:0}
+/* Pages fade into each other where the browser supports it. */
+@view-transition{navigation:auto}
+::view-transition-old(root),::view-transition-new(root){animation-duration:.2s}
+@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}
