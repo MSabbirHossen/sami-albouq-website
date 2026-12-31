@@ -1,8 +1,80 @@
-import { redirect } from 'react-router';
+import { env } from 'cloudflare:workers';
+import { betterAuth } from 'better-auth';
+import { drizzleAdapter } from 'better-auth/adapters/drizzle';
+import { data, redirect } from 'react-router';
+import { db } from './db.server';
+import { sendResetLink } from './email.server';
+import * as schema from './schema';
 
-/* Runs on the server before every admin page.
-   There is no sign-in yet, so the built site keeps everyone out.
-   The development server lets you in, so the pages can be built. */
-export function requireAdmin() {
-  if (!import.meta.env.DEV) throw redirect('/admin/login');
+const HOUR = 3600;
+export const MIN_PASSWORD = 12;
+
+/* One admin, whose email is a setting of the server. Nobody can sign up. */
+const adminEmail = () => env.ADMIN_EMAIL.trim().toLowerCase();
+
+const auth = betterAuth({
+  secret: env.AUTH_SECRET,
+  database: drizzleAdapter(db, { provider: 'sqlite', schema }),
+  emailAndPassword: {
+    enabled: true,
+    disableSignUp: true,
+    minPasswordLength: MIN_PASSWORD,
+    resetPasswordTokenExpiresIn: HOUR,
+    revokeSessionsOnPasswordReset: true,
+    sendResetPassword: async ({ token }, request) => {
+      if (!request) return;
+      const link = new URL('/admin/new-password', request.url);
+      link.searchParams.set('token', token);
+      await sendResetLink(link.href);
+    },
+  },
+  session: { expiresIn: 14 * 24 * HOUR, updateAge: 24 * HOUR },
+  rateLimit: {
+    enabled: true,
+    storage: 'database',
+    customRules: {
+      '/sign-in/email': { window: 60, max: 5 },
+      '/request-password-reset': { window: 300, max: 3 },
+    },
+  },
+  advanced: { ipAddress: { ipAddressHeaders: ['cf-connecting-ip'] } },
+});
+
+/* Goes through the handler, not auth.api, because only the handler limits how often one may try. */
+async function call(request: Request, path: string, body: object) {
+  const headers = new Headers({ 'content-type': 'application/json' });
+  for (const name of ['cookie', 'origin', 'user-agent', 'cf-connecting-ip']) {
+    const value = request.headers.get(name);
+    if (value) headers.set(name, value);
+  }
+  const response = await auth.handler(
+    new Request(new URL(`/api/auth${path}`, request.url), {
+      method: 'POST',
+      headers,
+      body: JSON.stringify(body),
+    }),
+  );
+  return { ok: response.ok, status: response.status, cookies: response.headers.getSetCookie() };
+}
+
+const withCookies = (cookies: string[]) => ({
+  headers: cookies.map((cookie): [string, string] => ['Set-Cookie', cookie]),
+});
+
+const TOO_OFTEN = 'Too many tries. Wait a few minutes, then try again.';
+
+export async function isAdmin(request: Request): Promise<boolean> {
+  if (!request.headers.has('cookie')) return false;
+  const session = await auth.api.getSession({ headers: request.headers });
+  return session?.user.email.toLowerCase() === adminEmail();
+}
+
+/* Runs on the server before every admin page and every change. */
+export async function requireAdmin({ request }: { request: Request }) {
+  if (await isAdmin(request)) return;
+  // A save must not turn into a sign-in page: what was typed would be lost.
+  if (request.method !== 'GET') throw data(null, { status: 401 });
+  const { pathname } = new URL(request.url);
+  const next = pathname === '/admin' ? '' : `?next=${encodeURIComponent(pathname)}`;
+  throw redirect(`/admin/login${next}`);
 }
