@@ -129,3 +129,9 @@ CREATE TABLE rate_limit (
   count INTEGER NOT NULL,
   last_request INTEGER NOT NULL
 );
+
+CREATE INDEX file_chapter ON file (chapter_id);
+CREATE INDEX question_set ON question (set_id, position);
+CREATE INDEX session_user ON session (user_id);
+CREATE INDEX account_user ON account (user_id);
+CREATE INDEX verification_identifier ON verification (identifier);
