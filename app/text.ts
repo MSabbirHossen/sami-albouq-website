@@ -50,3 +50,14 @@ export function fileMeta(file: { fileName: string; size: number }): string {
   const kind = KINDS[extension(file.fileName)] ?? 'File';
   return file.size ? `${kind}, ${fileSize(file.size)}` : kind;
 }
+
+/* The folder name every lab must have. */
+export function labFolder(chapter: number, fullName: string): string {
+  const name = fullName
+    .trim()
+    .split(/\s+/)
+    .filter(Boolean)
+    .map((word) => word[0].toUpperCase() + word.slice(1))
+    .join('');
+  return `ch${String(chapter).padStart(2, '0')}_${name || 'FirstLast'}`;
+}

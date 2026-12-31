@@ -1,5 +1,5 @@
 import { expect, test } from 'vitest';
-import { countLabels, fileMeta, readSteps } from './text';
+import { countLabels, fileMeta, labFolder, readSteps } from './text';
 
 test('counts questions behind labels', () => {
   expect(countLabels(['1–6', '7', '8–12', '13', '14–18', '19–24', '25–30'])).toBe(30);
@@ -22,4 +22,9 @@ test('describes a file', () => {
   expect(fileMeta({ fileName: 'chapter-1.pdf', size: 724_992 })).toBe('PDF, 708 KB');
   expect(fileMeta({ fileName: 'Chapter-6-1.PPT', size: 1_153_434 })).toBe('PowerPoint, 1.1 MB');
   expect(fileMeta({ fileName: 'a.zip', size: 0 })).toBe('ZIP');
+});
+
+test('names the lab folder', () => {
+  expect(labFolder(2, ' sami  Albouq ')).toBe('ch02_SamiAlbouq');
+  expect(labFolder(10, '')).toBe('ch10_FirstLast');
 });
