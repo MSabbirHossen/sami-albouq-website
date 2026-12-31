@@ -148,6 +148,9 @@ function SetForm({ set, chapters }: { set: Data['sets'][number]; chapters: Data[
   const { id, title, chapterId, unit, note } = set;
   const editor = useEditor({ id, title, chapterId, unit, note });
   const { value, change } = editor;
+  // The router allows one guard at a time, so only a set that was changed gets one.
+  const [guarded, setGuarded] = useState(false);
+  if (editor.dirty && !guarded) setGuarded(true);
   return (
     <details>
       <summary className="inline-block py-2.5 text-palm underline">Edit this set</summary>
@@ -207,7 +210,7 @@ function SetForm({ set, chapters }: { set: Data['sets'][number]; chapters: Data[
           )}
           <Answer editor={editor} />
         </div>
-        <LeaveGuard editor={editor} what="this set" onSave={() => editor.save()} />
+        {guarded && <LeaveGuard editor={editor} what="this set" onSave={() => editor.save()} />}
       </form>
     </details>
   );
