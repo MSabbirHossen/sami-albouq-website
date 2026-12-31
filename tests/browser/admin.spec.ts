@@ -84,3 +84,19 @@ test('a failed save keeps what was typed', async () => {
   await page.getByRole('button', { name: 'Save project' }).click();
   await saved('Project saved');
 });
+
+test('chapters: moving one keeps the weeks in place', async () => {
+  await open('/admin/chapters');
+  await page.getByRole('button', { name: 'Move chapter 5 down' }).click();
+  await page.getByRole('button', { name: 'Save chapters' }).click();
+  await saved('Chapters saved');
+  await student.goto(`${course}/chapters/5`);
+  await expect(student.getByRole('heading', { level: 1 })).toHaveText('5. Methods');
+  await expect(student.getByText('Weeks 9–10')).toBeVisible();
+  await page.getByRole('button', { name: 'Move chapter 5 down' }).click();
+  await page.getByLabel('Title of chapter 5').fill('Loops and repetition');
+  await page.getByRole('button', { name: 'Save chapters' }).click();
+  await saved('Chapters saved');
+  await student.goto(`${course}/schedule`);
+  await expect(student.getByRole('row', { name: /^9–10 Loops and repetition/ })).toBeVisible();
+});
