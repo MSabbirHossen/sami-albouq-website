@@ -86,3 +86,8 @@ export async function signIn(request: Request, email: string, password: string, 
   const inside = next === '/admin' || next.startsWith('/admin/');
   throw redirect(inside ? next : '/admin', withCookies(result.cookies));
 }
+
+export async function signOut(request: Request) {
+  const { cookies } = await call(request, '/sign-out', {});
+  throw redirect('/admin/signed-out', withCookies(cookies));
+}
