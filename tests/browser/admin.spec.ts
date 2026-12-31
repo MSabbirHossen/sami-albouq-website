@@ -45,3 +45,30 @@ test('schedule: refuses mistakes, saves, and students see it', async () => {
   await student.goto(`${course}/schedule`);
   await expect(student.getByText('Quiz 1')).toBeVisible();
 });
+
+test('asks before leaving with unsaved changes', async () => {
+  await open('/admin/project');
+  const title = page.getByLabel('Title');
+  await title.fill('Shop system');
+  const leave = () =>
+    page.getByRole('navigation', { name: 'Admin' }).getByRole('link', { name: 'Files' }).click();
+  await leave();
+  const dialog = page.getByRole('dialog', { name: 'Save your changes to the project?' });
+  await expect(dialog).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(dialog).toBeHidden();
+  await expect(title).toHaveValue('Shop system');
+  await leave();
+  await dialog.getByRole('button', { name: 'Save' }).click();
+  await expect(page).toHaveURL('/admin/files');
+  await student.goto(`${course}/project`);
+  await expect(student.getByRole('heading', { level: 1 })).toHaveText('Shop system');
+
+  await open('/admin/project');
+  await title.fill('Never saved');
+  await leave();
+  await dialog.getByRole('button', { name: 'Leave without saving' }).click();
+  await expect(page).toHaveURL('/admin/files');
+  await student.reload();
+  await expect(student.getByRole('heading', { level: 1 })).toHaveText('Shop system');
+});
