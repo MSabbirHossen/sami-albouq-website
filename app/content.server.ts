@@ -2,7 +2,7 @@ import { and, asc, eq, isNull, ne } from 'drizzle-orm';
 import { data } from 'react-router';
 import { db, readDocument } from './db.server';
 import { chapter, course, file, practiceSet, question, scheduleRow } from './schema';
-import { countLabels, plural } from './text';
+import { countLabels, fileMeta, plural } from './text';
 import { today, weekOf } from './weeks';
 
 /* What students may see. Hidden, unpublished and deleted things never leave this file. */
@@ -59,4 +59,59 @@ export async function getPractice() {
     })
     .filter((set) => set.questions.length)
     .sort((a, b) => a.chapter - b.chapter);
+}
+
+export async function getChapters() {
+  const [chapters, files, practice, schedule] = await Promise.all([
+    db.select().from(chapter).orderBy(asc(chapter.position)),
+    db
+      .select()
+      .from(file)
+      .where(and(eq(file.visible, true), isNull(file.deletedAt)))
+      .orderBy(asc(file.createdAt), asc(file.id)),
+    getPractice(),
+    getSchedule(),
+  ]);
+  return chapters.map((one) => {
+    const row = schedule.find((each) => each.chapterId === one.id);
+    const own = files.filter((each) => each.chapterId === one.id);
+    const link = (each: (typeof own)[number]) => ({
+      to: `/files/${each.id}`,
+      name: each.name,
+      note: fileMeta(each),
+    });
+    return {
+      id: one.id,
+      number: one.position,
+      title: one.title,
+      weeks: row ? { from: row.from, to: row.to } : null,
+      due: row?.due ?? '',
+      slides: own.filter((each) => each.type === 'slides').map(link),
+      labs: own.filter((each) => each.type === 'lab').map(link),
+      practice: practice
+        .filter((set) => set.chapterId === one.id)
+        .map((set) => ({
+          to: `/courses/programming/practice/${set.id}`,
+          name: set.title,
+          note: set.count,
+        })),
+    };
+  });
+}
+
+export type Chapter = Awaited<ReturnType<typeof getChapters>>[number];
+
+/* Slides, labs and practice in one list. */
+export function materials(one: Chapter) {
+  const practice = one.practice.map((set, i) => ({
+    ...set,
+    name: one.practice.length > 1 ? `Practice ${i + 1}` : 'Practice',
+  }));
+  return [...one.slides, ...one.labs, ...practice];
+}
+
+export function comingNote(one: Chapter) {
+  return one.weeks
+    ? `Slides and labs will be added before week ${one.weeks.from}.`
+    : 'Slides and labs will be added here.';
 }
