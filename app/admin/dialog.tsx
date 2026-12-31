@@ -33,3 +33,36 @@ export function Dialog({
     </dialog>
   );
 }
+
+/* Asks before something is deleted. */
+export function Confirm({
+  title,
+  text,
+  yes,
+  no,
+  busy,
+  onYes,
+  onNo,
+}: {
+  title: string;
+  text: string;
+  yes: string;
+  no: string;
+  busy?: boolean;
+  onYes: () => void;
+  onNo: () => void;
+}) {
+  return (
+    <Dialog title={title} onClose={onNo}>
+      <p className="mb-6 wrap-anywhere">{text}</p>
+      <div className="flex flex-wrap gap-3">
+        <button className="button danger" type="button" disabled={busy} onClick={onYes}>
+          {yes}
+        </button>
+        <button className="button quiet" type="button" onClick={onNo}>
+          {no}
+        </button>
+      </div>
+    </Dialog>
+  );
+}
