@@ -140,6 +140,33 @@
   background: var(--color-palm);
 }
 
+/* The page loader, drawn by public/loader.js. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-palm);
+  color: var(--color-white);
+}
+.loader-mark {
+  width: auto;
+  height: clamp(88px, 14vw, 128px);
+  transform-origin: 0 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.loader-mark .track {
+  stroke: #4b8171;
+}
+.loader-mark .ink {
+  stroke-dasharray: 0 2;
+}
+
 /* Two pages cross-fade and the header stays still. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
