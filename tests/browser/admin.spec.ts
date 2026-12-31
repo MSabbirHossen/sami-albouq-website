@@ -1,5 +1,5 @@
 import { expect, type Page, test } from '@playwright/test';
-import { SESSION } from './admin-session';
+import { pdf, SESSION } from './admin-session';
 import { skipLoader } from './check-page';
 
 /* One story, in order: the tests share one signed-in page and one database. */
@@ -99,4 +99,64 @@ test('chapters: moving one keeps the weeks in place', async () => {
   await saved('Chapters saved');
   await student.goto(`${course}/schedule`);
   await expect(student.getByRole('row', { name: /^9–10 Loops and repetition/ })).toBeVisible();
+});
+
+test('files: upload, show, replace, hide, delete and restore', async () => {
+  await open('/admin/content/upload');
+  await page
+    .getByLabel('Drop files here, or choose them')
+    .setInputFiles([
+      pdf(),
+      { name: 'fake.pdf', mimeType: 'application/pdf', buffer: Buffer.from('not a pdf') },
+      { name: 'virus.exe', mimeType: 'application/octet-stream', buffer: Buffer.from('MZ') },
+    ]);
+  await expect(page.getByText(/^Uploaded, /)).toHaveCount(1);
+  await expect(page.getByText(/fake.pdf is damaged/)).toBeVisible();
+  await expect(page.getByText(/virus.exe is not a PDF/)).toBeVisible();
+  await expect(page.getByLabel('Chapter of chapter-8.pdf')).toHaveValue('8');
+  await page.getByRole('button', { name: 'Show to students' }).click();
+  await saved('Students can see the uploaded files');
+
+  await student.goto(`${course}/chapters/8`);
+  const link = student.getByRole('link', { name: /^Slides PDF/ });
+  const address = (await link.getAttribute('href')) ?? '';
+  const first = await student.request.get(address);
+  expect(await first.text()).toBe('%PDF-1.4 one');
+  expect(first.headers()['content-type']).toBe('application/pdf');
+  expect(first.headers()['content-disposition']).toContain('inline');
+  const again = await student.request.get(address, {
+    headers: { 'If-None-Match': first.headers().etag },
+  });
+  expect(again.status()).toBe(304);
+
+  const id = address.split('/').pop();
+  await open(`/admin/content?file=${id}`);
+  await page.getByLabel('File', { exact: true }).setInputFiles(pdf('two'));
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await saved('Changes saved');
+  expect(await (await student.request.get(address)).text()).toBe('%PDF-1.4 two');
+
+  await page.getByLabel('Hidden, only you can see it').check();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await saved('Changes saved');
+  expect((await student.request.get(address)).status()).toBe(404);
+  expect((await page.request.get(address)).status()).toBe(200);
+  await page.getByLabel('Students can see it').check();
+  await page.getByRole('button', { name: 'Save changes' }).click();
+  await saved('Changes saved');
+
+  await page.getByRole('button', { name: 'Delete file' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete file' }).click();
+  await saved('File deleted');
+  expect((await student.request.get(address)).status()).toBe(404);
+
+  await open('/admin/trash');
+  await expect(page.getByText('Slides, old version (chapter-8.pdf)')).toBeVisible();
+  await page.getByRole('button', { name: 'Restore Slides (chapter-8.pdf)' }).click();
+  await saved('restored');
+  expect(await (await student.request.get(address)).text()).toBe('%PDF-1.4 two');
+  await page.getByRole('button', { name: /^Delete Slides, old version/ }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete for good' }).click();
+  await saved('deleted for good');
+  await expect(page.getByText('Nothing here')).toBeVisible();
 });
