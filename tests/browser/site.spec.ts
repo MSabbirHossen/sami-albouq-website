@@ -68,3 +68,11 @@ test('changes page without a reload', async ({ page }) => {
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Courses');
   expect(await page.evaluate(() => 'stayed' in window)).toBe(true);
 });
+
+test('marks the open course tab', async ({ page }) => {
+  const tab = page.getByRole('navigation', { name: 'Course' }).locator('[aria-current=page]');
+  await page.goto(`${course}/practice/logic`);
+  await expect(tab).toHaveText('Practice');
+  await page.goto(`${course}/chapters/3`);
+  await expect(tab).toHaveText('Materials');
+});
