@@ -231,3 +231,12 @@ test('syllabus must add up to 100%', async () => {
   await page.getByRole('button', { name: 'Save syllabus' }).click();
   await saved('Syllabus saved');
 });
+
+test('courses: a new one is listed as not open yet', async () => {
+  await open('/admin/courses/new');
+  await page.getByLabel('Course name').fill('Data Structures');
+  await page.getByRole('button', { name: 'Save course' }).click();
+  await saved('Course saved');
+  await student.goto('/courses/data-structures');
+  await expect(student.getByText('This course is not open yet.')).toBeVisible();
+});
