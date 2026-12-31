@@ -109,3 +109,17 @@ test('phone menu closes with Escape, a click outside and a new page', async ({ p
   await expect(page).toHaveURL('/contact');
   await expect(menu).toBeHidden();
 });
+
+test('home page shows the topic of the chosen weeks', async ({ page }) => {
+  await page.goto('/');
+  const title = page.getByRole('heading', { level: 1 });
+  await expect(title).toHaveText('Introduction to Computers, Programs, and Java');
+  const height = () => page.evaluate(() => document.documentElement.scrollHeight);
+  const before = await height();
+  await page.getByRole('button', { name: /^7–8/ }).click();
+  await expect(title).toHaveText('Mathematical Functions, Characters, and Strings');
+  await expect(page.getByText('Midterm exam in weeks 7–8')).toBeVisible();
+  expect(await height()).toBe(before);
+  await page.getByRole('button', { name: 'Back to the start' }).click();
+  await expect(title).toHaveText('Introduction to Computers, Programs, and Java');
+});
