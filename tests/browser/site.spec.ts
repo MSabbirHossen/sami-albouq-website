@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { checkPage, phone } from './check-page';
+import { checkPage, phone, skipLoader } from './check-page';
 
 const course = '/courses/programming';
 const pages = [
@@ -10,6 +10,7 @@ const pages = [
   `${course}/schedule`,
   `${course}/practice`,
   `${course}/practice/java-basics`,
+  `${course}/practice/logic`,
   `${course}/submitting-labs`,
   `${course}/lab-evaluation`,
   `${course}/project`,
@@ -21,11 +22,14 @@ const pages = [
   '/about',
   '/contact',
   '/search',
+  '/search?q=array',
   '/admin/login',
   '/admin/reset',
-  '/admin/new-password',
+  '/admin/new-password?token=x',
   '/admin/signed-out',
 ];
+
+test.beforeEach(({ page }) => skipLoader(page));
 
 for (const path of pages) {
   test(`opens ${path}`, async ({ page }) => {
@@ -38,7 +42,14 @@ for (const path of pages) {
   });
 }
 
-for (const path of ['/nothing', `${course}/chapters/9`, `${course}/practice/nothing`]) {
+for (const path of [
+  '/nothing',
+  `${course}/chapters/9`,
+  `${course}/practice/nothing`,
+  '/courses/nothing',
+  '/graduation/3',
+  '/announcements/1',
+]) {
   test(`says that ${path} does not exist`, async ({ page }) => {
     expect((await page.goto(path))?.status()).toBe(404);
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page does not exist');
@@ -55,7 +66,7 @@ test('forwards old addresses and keeps the part after #', async ({ page, request
 
 test('keeps visitors out of the admin panel', async ({ page, request }) => {
   await page.goto('/admin/settings');
-  await expect(page).toHaveURL('/admin/login');
+  await expect(page).toHaveURL('/admin/login?next=%2Fadmin%2Fsettings');
   // The same check when the browser asks for the page's data only.
   const data = await request.get('/admin/settings.data', { maxRedirects: 0 });
   expect(await data.text()).toContain('/admin/login');
@@ -71,7 +82,7 @@ test('changes page without a reload', async ({ page }) => {
 
 test('marks the open course tab', async ({ page }) => {
   const tab = page.getByRole('navigation', { name: 'Course' }).locator('[aria-current=page]');
-  await page.goto(`${course}/practice/logic`);
+  await page.goto(`${course}/practice`);
   await expect(tab).toHaveText('Practice');
   await page.goto(`${course}/chapters/3`);
   await expect(tab).toHaveText('Materials');
