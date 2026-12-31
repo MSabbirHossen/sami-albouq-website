@@ -1,6 +1,27 @@
+import { Link } from 'react-router';
 
 export const page = 'mx-auto max-w-page px-6 pt-12 pb-20';
 
 export function Title({ children }: { children: string }) {
   return <title>{`${children} | Dr. Sami Albouq`}</title>;
+}
+
+/* A row with a name on the left and what it is on the right. Files open outside the app. */
+export function RowLink({ to, name, note }: { to: string; name: string; note: string }) {
+  const content = (
+    <>
+      <span className="font-medium">{name}</span>
+      <span className="text-right text-moss">{note}</span>
+    </>
+  );
+  const look = 'flex justify-between gap-4 border-t border-line py-3.25 no-underline';
+  return to.startsWith('/files/') ? (
+    <a className={look} href={to}>
+      {content}
+    </a>
+  ) : (
+    <Link className={look} to={to} viewTransition>
+      {content}
+    </Link>
+  );
 }
