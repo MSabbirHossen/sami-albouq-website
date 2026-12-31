@@ -126,3 +126,36 @@ export function Select({
     </div>
   );
 }
+
+export function Choice<T extends string>({
+  label,
+  name,
+  value,
+  options,
+  onChange,
+}: {
+  label: string;
+  name: string;
+  value: T;
+  options: { id: T; text: string; off?: boolean }[];
+  onChange: (value: T) => void;
+}) {
+  return (
+    <fieldset>
+      <legend className="mb-1">{label}</legend>
+      {options.map((option) => (
+        <label key={option.id} className="flex min-h-11 items-center gap-2.5">
+          <input
+            className="size-5 accent-palm"
+            type="radio"
+            name={name}
+            checked={value === option.id}
+            disabled={option.off}
+            onChange={() => onChange(option.id)}
+          />
+          {option.text}
+        </label>
+      ))}
+    </fieldset>
+  );
+}
