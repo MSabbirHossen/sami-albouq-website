@@ -33,6 +33,14 @@ p.logo{display:flex}
 .logo.stacked{flex-direction:column;align-items:flex-start}
 .stacked .mark{height:2em}
 
+/* Loader: loader.js draws the page loader. .writing is the small one, for waiting inside a page. */
+.loader{position:fixed;inset:0;z-index:100;display:grid;place-items:center;background:#0B4F3F;color:#FFFFFF}
+.loader .mark{height:clamp(88px,14vw,128px);transform-origin:0 0}
+.loader .track{stroke:#4B8171}.loader .ink{stroke-dasharray:0 2}
+.wait{display:flex;align-items:center;gap:14px;color:#0B4F3F;font-weight:500}
+.writing path{stroke-dasharray:1 1;animation:write 1.8s cubic-bezier(.6,0,.3,1) infinite}
+@keyframes write{from{stroke-dashoffset:1}55%,70%{stroke-dashoffset:0}to{stroke-dashoffset:-1}}
+
 /* One class for each style used in the pages, most used first. */
 .a-1{display: block; margin: 0 12px 2px; border-radius: 10px; padding: 10px 12px; text-decoration: none; background: #0B4F3F; color: #FFFFFF; font-weight: 500}
 .a-2{color: #FFFFFF; text-decoration: none; padding: 10px 0}
