@@ -45,3 +45,28 @@ export const file = sqliteTable('file', {
   createdAt: time('created_at').notNull(),
   deletedAt: time('deleted_at'),
 });
+
+export const practiceSet = sqliteTable('practice_set', {
+  id: text().primaryKey(),
+  chapterId: integer('chapter_id').notNull(),
+  title: text().notNull(),
+  unit: text({ enum: ['question', 'scenario'] })
+    .notNull()
+    .default('question'),
+  note: text().notNull().default(''),
+  createdAt: time('created_at').notNull(),
+});
+
+export const question = sqliteTable('question', {
+  id: integer().primaryKey(),
+  setId: text('set_id').notNull(),
+  position: integer().notNull(),
+  label: text().notNull(),
+  title: text().notNull(),
+  ask: text().notNull(),
+  output: text().notNull().default(''),
+  code: text().notNull().default(''),
+  steps: text().notNull().default(''),
+  published: flag().notNull().default(false),
+  deletedAt: time('deleted_at'),
+});

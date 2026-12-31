@@ -38,3 +38,26 @@ CREATE TABLE file (
   created_at INTEGER NOT NULL,
   deleted_at INTEGER
 );
+
+CREATE TABLE practice_set (
+  id TEXT PRIMARY KEY,
+  chapter_id INTEGER NOT NULL REFERENCES chapter (id),
+  title TEXT NOT NULL,
+  unit TEXT NOT NULL DEFAULT 'question' CHECK (unit IN ('question', 'scenario')),
+  note TEXT NOT NULL DEFAULT '',
+  created_at INTEGER NOT NULL
+);
+
+CREATE TABLE question (
+  id INTEGER PRIMARY KEY,
+  set_id TEXT NOT NULL REFERENCES practice_set (id),
+  position INTEGER NOT NULL,
+  label TEXT NOT NULL,
+  title TEXT NOT NULL,
+  ask TEXT NOT NULL,
+  output TEXT NOT NULL DEFAULT '',
+  code TEXT NOT NULL DEFAULT '',
+  steps TEXT NOT NULL DEFAULT '',
+  published INTEGER NOT NULL DEFAULT 0,
+  deleted_at INTEGER
+);
