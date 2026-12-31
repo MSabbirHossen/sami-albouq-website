@@ -1,0 +1,91 @@
+@import "tailwindcss";
+@import "@fontsource-variable/readex-pro";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* The design system. Tailwind's own colors, corners and breakpoints are off,
+   so a page can only use what is listed here. */
+@theme {
+  --font-sans: "Readex Pro Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --color-*: initial;
+  --color-palm: #0b4f3f; /* header, main buttons, links, selected items */
+  --color-ink: #12241e; /* text, code background */
+  --color-moss: #44574f; /* secondary text */
+  --color-amber: #f2b33d; /* only deadlines, exams and things waiting on you */
+  --color-brick: #a3261b; /* errors and permanent deletion */
+  --color-mist: #edf3f0; /* quiet panels, output boxes */
+  --color-white: #ffffff;
+  --color-palm-line: #4b8171; /* lines on palm */
+  --color-palm-mid: #2d7362; /* second step in charts */
+  --color-sage: #a9cdbf; /* third step in charts, outlines on palm */
+  --color-pale-palm: #cfe3da; /* secondary text on palm */
+  --color-leaf: #d5e6de; /* selected row, visible status */
+  --color-line: #cbd8d2; /* row dividers */
+  --color-field: #6b8078; /* input borders */
+  --color-pale-amber: #fbe3b3; /* schedule fields with a deadline */
+
+  --radius-*: initial;
+  --radius-inline: 6px; /* file names inside a sentence */
+  --radius-control: 10px; /* buttons, fields, tabs, menu and list items */
+  --radius-block: 14px; /* code, output, weeks in the semester strip */
+  --radius-panel: 18px; /* panels, cards, dialogs, previews */
+
+  /* Below this both menus fold behind a Menu button and columns stack. */
+  --breakpoint-*: initial;
+  --breakpoint-wide: 761px;
+
+  --container-page: 1208px; /* 1160 px of content and 24 px at each side */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: ease;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base/[1.55] text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium;
+  }
+  a {
+    @apply text-palm underline transition-colors hover:text-ink;
+  }
+  button,
+  summary {
+    @apply cursor-pointer transition-colors;
+  }
+  summary {
+    @apply list-none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+/* Two pages cross-fade and the header stays still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
