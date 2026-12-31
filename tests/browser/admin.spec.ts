@@ -1,6 +1,6 @@
 import { expect, type Page, test } from '@playwright/test';
 import { pdf, SESSION } from './admin-session';
-import { skipLoader } from './check-page';
+import { checkPage, skipLoader } from './check-page';
 
 /* One story, in order: the tests share one signed-in page and one database. */
 test.describe.configure({ mode: 'serial' });
@@ -239,4 +239,24 @@ test('courses: a new one is listed as not open yet', async () => {
   await saved('Course saved');
   await student.goto('/courses/data-structures');
   await expect(student.getByText('This course is not open yet.')).toBeVisible();
+});
+
+test('closing the site hides it from students, not from the admin', async () => {
+  await open('/admin/settings');
+  await page.getByLabel('Show the "being updated" page').check();
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await saved('Settings saved');
+  for (const path of ['/', `${course}/schedule`]) {
+    expect((await student.goto(path))?.status()).toBe(503);
+    await expect(student.getByRole('heading', { level: 1 })).toHaveText(
+      'The site is being updated',
+    );
+  }
+  await checkPage(student);
+  expect((await page.goto('/'))?.status()).toBe(200);
+  await open('/admin/settings');
+  await page.getByLabel('Open to students').check();
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await saved('Settings saved');
+  expect((await student.goto('/'))?.status()).toBe(200);
 });
