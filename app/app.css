@@ -167,6 +167,29 @@
   stroke-dasharray: 0 2;
 }
 
+/* A question in front of the page. */
+.dialog {
+  margin: auto;
+  width: min(480px, calc(100% - 40px));
+  padding: 28px;
+  border-radius: var(--radius-panel);
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+.dialog[open] {
+  animation: rise 240ms ease-out;
+}
+.dialog::backdrop {
+  background: rgb(18 36 30 / 0.6);
+  animation: fade 240ms ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
 /* What is new on the page fades in. */
 .fade-in {
   animation: fade 240ms ease-out;
