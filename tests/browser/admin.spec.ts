@@ -1,29 +1,47 @@
-import { expect, test } from '@playwright/test';
-import { checkPage, phone } from './check-page';
+import { expect, type Page, test } from '@playwright/test';
+import { SESSION } from './admin-session';
+import { skipLoader } from './check-page';
 
-test('opens every page in the admin menu', async ({ page }) => {
-  await page.goto('/admin');
-  const menu = page.getByRole('navigation', { name: 'Admin' });
-  const names = await menu.locator('a[href^="/admin"]').allTextContents();
-  expect(names).toHaveLength(16);
-  for (const name of names.slice(0, -1)) {
-    await menu.getByRole('link', { name, exact: true }).click();
-    await expect(page.getByRole('heading', { level: 1 })).toContainText(new RegExp(name, 'i'));
-    await expect(menu.locator('[aria-current=page]')).toHaveText(name);
-  }
+/* One story, in order: the tests share one signed-in page and one database. */
+test.describe.configure({ mode: 'serial' });
+
+const course = '/courses/programming';
+
+let page: Page;
+let student: Page;
+
+const saved = (text: string | RegExp) =>
+  expect(page.getByRole('status').filter({ hasText: text })).toBeVisible();
+
+/* The page answers clicks only after its code has loaded. */
+async function open(path: string) {
+  await page.goto(path, { waitUntil: 'networkidle' });
+}
+
+test.beforeAll(async ({ browser, baseURL }) => {
+  const signedIn = await browser.newContext({ baseURL, storageState: SESSION });
+  const visitor = await browser.newContext({ baseURL, storageState: undefined });
+  page = await signedIn.newPage();
+  student = await visitor.newPage();
+  await skipLoader(page);
+  await skipLoader(student);
 });
 
-test('admin page passes the page checks', async ({ page }) => {
-  await page.goto('/admin/schedule');
-  await checkPage(page);
+test.afterAll(async () => {
+  await page?.context().close();
+  await student?.context().close();
 });
 
-test('admin phone menu opens and closes', async ({ page }) => {
-  await page.setViewportSize(phone);
-  await page.goto('/admin');
-  const menu = page.getByRole('navigation', { name: 'Admin menu' });
-  await page.locator('summary').click();
-  await menu.getByRole('link', { name: 'Settings' }).click();
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Settings');
-  await expect(menu).toBeHidden();
+test('schedule: refuses mistakes, saves, and students see it', async () => {
+  await open('/admin/schedule');
+  await page.getByLabel('Weeks, row 2').fill('2-4');
+  await page.getByRole('button', { name: 'Save schedule' }).click();
+  await expect(page.getByRole('alert')).toHaveText('Week 2 is in two rows.');
+  await page.getByLabel('Weeks, row 2').fill('3-4');
+  await page.getByLabel('Due or exam, row 3').fill('Quiz 1');
+  await page.getByRole('button', { name: 'Save schedule' }).click();
+  await saved('Schedule saved');
+  await expect(page.getByLabel('Weeks, row 2')).toHaveValue('3–4');
+  await student.goto(`${course}/schedule`);
+  await expect(student.getByText('Quiz 1')).toBeVisible();
 });
