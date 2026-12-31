@@ -160,3 +160,30 @@ test('files: upload, show, replace, hide, delete and restore', async () => {
   await saved('deleted for good');
   await expect(page.getByText('Nothing here')).toBeVisible();
 });
+
+test('practice: a draft is hidden, a published question is shown', async () => {
+  await open('/admin/practice/new');
+  await page.getByLabel('Practice set').selectOption({ label: 'New set' });
+  await page.getByLabel('Title of the new set').fill('Loop practice');
+  await page.getByLabel('Chapter', { exact: true }).selectOption('5');
+  await page.getByLabel('Number').fill('1');
+  await page.getByLabel('Title', { exact: true }).fill('Count to ten');
+  await page.getByLabel('Question', { exact: true }).fill('Print 1 to 10.');
+  await page.getByLabel('Why it works').fill('Line | What it does\n1 | Starts the loop');
+  const preview = page.getByRole('region', { name: 'Student preview' });
+  await expect(preview.getByRole('columnheader', { name: 'What it does' })).toBeVisible();
+  await page.getByRole('button', { name: 'Save as draft' }).click();
+  await saved('Draft saved');
+  await expect(page).toHaveURL(/\/admin\/practice\/\d+/);
+  await student.goto(`${course}/practice`);
+  await expect(student.getByText('Loop practice')).toHaveCount(0);
+  await page.getByRole('button', { name: 'Publish question' }).click();
+  await saved('Question published');
+  await student.goto(`${course}/practice/loop-practice`);
+  await expect(student.getByRole('heading', { level: 2 })).toHaveText('Count to ten');
+
+  await page.getByRole('button', { name: 'Delete question' }).click();
+  await page.getByRole('dialog').getByRole('button', { name: 'Delete question' }).click();
+  await saved('Question deleted');
+  expect((await student.goto(`${course}/practice/loop-practice`))?.status()).toBe(404);
+});
