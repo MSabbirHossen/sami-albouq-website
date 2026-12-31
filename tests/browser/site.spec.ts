@@ -158,3 +158,12 @@ test('search finds things while typing, and links open the right question', asyn
   await page.goto('/search?q=zzzz');
   await expect(page.getByRole('status')).toHaveText('Nothing matches "zzzz".');
 });
+
+test('main pages work without JavaScript', async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  await page.goto('/search');
+  await page.getByRole('searchbox').fill('loops');
+  await page.getByRole('searchbox').press('Enter');
+  await expect(page.getByRole('link', { name: 'Loops Chapter 5' })).toBeVisible();
+  await page.close();
+});
