@@ -15,7 +15,7 @@ This is a proposal, not the official site.
 | `design-system/` | Colors, type, components and writing rules |
 | `examples/` | Error pages and dialogs |
 | `proposal/` | Why, what changes, plan, questions, updates and contact |
-| `assets/` | `site.css`, `app.js` and one script for each interactive page |
+| `assets/` | `site.css`, `app.js` and one script for each interactive page. `comments.js` is the review tool. |
 
 Plain HTML, CSS and JavaScript. There is no build step.
 
