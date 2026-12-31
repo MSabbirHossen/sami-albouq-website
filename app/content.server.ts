@@ -1,7 +1,7 @@
-import { and, asc, eq, isNull, ne } from 'drizzle-orm';
+import { and, asc, desc, eq, isNull, lte, ne } from 'drizzle-orm';
 import { data } from 'react-router';
 import { db, readDocument } from './db.server';
-import { chapter, course, file, practiceSet, question, scheduleRow } from './schema';
+import { announcement, chapter, course, file, practiceSet, question, scheduleRow } from './schema';
 import { countLabels, fileMeta, plural } from './text';
 import { today, weekOf } from './weeks';
 
@@ -122,4 +122,12 @@ export async function sampleFolder() {
     .from(file)
     .where(and(eq(file.type, 'sample'), eq(file.visible, true), isNull(file.deletedAt)));
   return sample ? `/files/${sample.id}` : null;
+}
+
+export async function getAnnouncements() {
+  return db
+    .select()
+    .from(announcement)
+    .where(and(isNull(announcement.deletedAt), lte(announcement.postOn, today())))
+    .orderBy(desc(announcement.postOn), desc(announcement.id));
 }
