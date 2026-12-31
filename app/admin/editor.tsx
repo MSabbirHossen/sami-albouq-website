@@ -47,3 +47,19 @@ export function useEditor<T>(saved: T, note = '') {
 }
 
 export type Editor = Pick<ReturnType<typeof useEditor>, 'busy' | 'answer' | 'dirty'>;
+
+export function Answer({ editor }: { editor: Editor }) {
+  const { answer, busy } = editor;
+  return (
+    <>
+      <span className="font-medium text-palm" role="status">
+        {busy ? 'Saving' : answer?.ok ? answer.message : ''}
+      </span>
+      {answer && !answer.ok && (
+        <span className="basis-full font-medium text-brick" role="alert">
+          {answer.error}
+        </span>
+      )}
+    </>
+  );
+}
