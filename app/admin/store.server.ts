@@ -1,8 +1,9 @@
 import { env } from 'cloudflare:workers';
-import { and, eq, isNotNull, lt } from 'drizzle-orm';
-import { db } from '~/db.server';
+import { and, eq, gt, isNotNull, isNull, lt } from 'drizzle-orm';
+import { db, readDocument } from '~/db.server';
 import * as schema from '~/schema';
 import { extension } from '~/text';
+import { addDays, sundayOf, today } from '~/weeks';
 import { Problem } from './act.server';
 import { fileProblem } from './files';
 
@@ -106,4 +107,33 @@ export async function listDeleted() {
   ]
     .sort((a, b) => Number(b.at) - Number(a.at))
     .map(({ at, ...one }) => ({ ...one, days: daysLeft(at) }));
+}
+
+/* Moves the start of the semester. Announcements that wait for a week move with it. */
+export async function setWeekOne(day: string | null) {
+  const { announcement } = schema;
+  const settings = await readDocument('settings');
+  const weekOne = day && sundayOf(day);
+  const waiting = await db
+    .select()
+    .from(announcement)
+    .where(and(gt(announcement.postOn, today()), isNull(announcement.deletedAt)));
+  const days =
+    settings.weekOne && weekOne
+      ? Math.round((Date.parse(weekOne) - Date.parse(settings.weekOne)) / DAY)
+      : 0;
+  await db.batch([
+    db
+      .update(schema.document)
+      .set({ value: { ...settings, weekOne } })
+      .where(eq(schema.document.key, 'settings')),
+    ...(days
+      ? waiting.map((one) =>
+          db
+            .update(announcement)
+            .set({ postOn: addDays(one.postOn ?? today(), days) })
+            .where(eq(announcement.id, one.id)),
+        )
+      : []),
+  ]);
 }
