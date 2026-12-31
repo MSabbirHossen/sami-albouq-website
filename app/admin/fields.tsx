@@ -1,4 +1,4 @@
-import { type ReactNode } from 'react';
+import { type ReactNode, useId } from 'react';
 import { Link } from 'react-router';
 import { Title } from '~/components/ui';
 
@@ -29,5 +29,43 @@ export function Head({
         {children}
       </div>
     </>
+  );
+}
+
+type FieldProps = {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  rows?: number;
+  hint?: string;
+  code?: boolean;
+  type?: string;
+};
+
+export function Field({ label, value, onChange, rows, hint, code, type }: FieldProps) {
+  const id = useId();
+  const field = {
+    id,
+    className: `field ${code ? 'font-mono text-[15px]/[1.6]' : ''} ${rows ? 'resize-y' : ''}`,
+    'aria-describedby': hint ? `${id}-hint` : undefined,
+    value,
+    onChange: (event: { target: { value: string } }) => onChange(event.target.value),
+  };
+  return (
+    <div>
+      <label className="mb-1 block" htmlFor={id}>
+        {label}
+      </label>
+      {rows ? (
+        <textarea {...field} rows={rows} spellCheck={!code} />
+      ) : (
+        <input {...field} type={type} />
+      )}
+      {hint && (
+        <span className="text-moss" id={`${id}-hint`}>
+          {hint}
+        </span>
+      )}
+    </div>
   );
 }
