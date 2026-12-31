@@ -45,3 +45,10 @@ for (const path of ['/nothing', `${course}/chapters/9`, `${course}/practice/noth
     await checkPage(page);
   });
 }
+
+test('forwards old addresses and keeps the part after #', async ({ page, request }) => {
+  const answer = await request.get('/sg1.html', { maxRedirects: 0 });
+  expect(answer.status()).toBe(301);
+  await page.goto('/prog.html#submission-instructions');
+  await expect(page).toHaveURL(`${course}#submission-instructions`);
+});
