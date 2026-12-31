@@ -61,3 +61,12 @@ CREATE TABLE question (
   published INTEGER NOT NULL DEFAULT 0,
   deleted_at INTEGER
 );
+
+CREATE TABLE announcement (
+  id INTEGER PRIMARY KEY,
+  title TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  link TEXT NOT NULL DEFAULT '',
+  post_on TEXT,
+  deleted_at INTEGER
+);

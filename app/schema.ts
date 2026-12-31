@@ -70,3 +70,12 @@ export const question = sqliteTable('question', {
   published: flag().notNull().default(false),
   deletedAt: time('deleted_at'),
 });
+
+export const announcement = sqliteTable('announcement', {
+  id: integer().primaryKey(),
+  title: text().notNull(),
+  message: text().notNull().default(''),
+  link: text().notNull().default(''),
+  postOn: text('post_on'), // empty for a draft
+  deletedAt: time('deleted_at'),
+});
