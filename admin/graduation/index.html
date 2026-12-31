@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Graduation projects | Design proposal</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../../assets/site.css">
+</head>
+<body>
+<aside class="demo" aria-label="About this preview"><p>Design proposal, not the official site. Nothing you type here is saved or sent.</p><nav aria-label="Preview"><a href="../../proposal/">Proposal and plan</a><a href="../../">Student site</a><a href="../login/">Admin panel</a></nav></aside>
+<template id="view">
+<div class="div-4"><nav aria-label="Admin" class="wide nav-3">
+<div class="div-5"><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></div>
+<a class="a-1" href="../">Overview</a>
+<a class="a-1" href="../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-1" href="../content/">Course content</a>
+<a class="a-1" href="../chapters/">Chapters</a>
+<a class="a-1" href="../schedule/">Schedule</a>
+<a class="a-1" href="../practice/">Practice</a>
+<a class="a-1" href="../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../project/">Project</a>
+<a class="a-1" href="../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-7" href="./" aria-current="page">Graduation projects</a>
+<a class="a-1" href="../announcements/">Announcements</a>
+<a class="a-1" href="../about/">About page</a>
+<a class="a-1" href="../files/">Files</a>
+<a class="a-1" href="../trash/">Deleted items</a>
+<a class="a-1" href="../settings/">Settings</a>
+<a class="a-8" href="../../">View student site</a>
+<a class="a-9" href="../signed-out/">Sign out</a>
+</nav>
+<div class="small div-6"><details><summary class="summary-2"><span><strong class="strong-1">Dr. Sami Albouq</strong><br><span class="span-3">Site admin</span></span><span class="span-5">Menu</span></summary><nav class="nav-4" aria-label="Admin menu">
+<a class="a-1" href="../">Overview</a>
+<a class="a-1" href="../courses/">Courses</a>
+<p class="p-1">Programming Fundamentals</p>
+<a class="a-1" href="../content/">Course content</a>
+<a class="a-1" href="../chapters/">Chapters</a>
+<a class="a-1" href="../schedule/">Schedule</a>
+<a class="a-1" href="../practice/">Practice</a>
+<a class="a-1" href="../evaluation/">Lab evaluation</a>
+<a class="a-1" href="../project/">Project</a>
+<a class="a-1" href="../syllabus/">Syllabus</a>
+<p class="p-1">Whole site</p>
+<a class="a-7" href="./" aria-current="page">Graduation projects</a>
+<a class="a-1" href="../announcements/">Announcements</a>
+<a class="a-1" href="../about/">About page</a>
+<a class="a-1" href="../files/">Files</a>
+<a class="a-1" href="../trash/">Deleted items</a>
+<a class="a-1" href="../settings/">Settings</a>
+<a class="a-8" href="../../">View student site</a>
+<a class="a-9" href="../signed-out/">Sign out</a>
+</nav></details></div>
+<main class="main-2"><div class="div-7"><div class="div-8"><h1 class="h1-1">Graduation projects</h1></div></div>
+<div class="div-52" role="group" aria-label="Project"><template data-for="tabs" data-as="t"><button data-on-click="t.pick" aria-pressed="{{t.on}}" style="border: 0; border-radius: 10px; padding: 14px 22px; background: {{t.bg}}; color: {{t.fg}}; font-weight: 500">{{t.name}}</button></template></div><form data-on-submit="save" class="swap" style="animation-name: {{sw}}"><div><label class="label-1" for="gi">Introduction</label><textarea class="textarea-1" id="gi" rows="2" value="{{intro}}" data-on-input="setIntro"></textarea></div>
+<h2 class="h2-18">Weekly plan</h2><template data-for="rows" data-as="r"><div class="div-53"><span class="span-26">{{r.n}}</span><input class="input-4" aria-label="Task" value="{{r.a}}" data-on-input="r.setA"><input aria-label="What to submit" value="{{r.b}}" data-on-input="r.setB" style="flex: 1 1 200px; min-width: 0; box-sizing: border-box; padding: 11px 12px; border: 1px solid #6B8078; border-radius: 10px; background: {{r.bg}}"><label class="label-4"><input class="input-2" type="checkbox" checked="{{r.k}}" data-on-change="r.setK">Evaluation</label></div></template><div class="div-16"><button class="button-1" type="submit">Save project plan</button><span class="span-8" role="status">{{msg}}</span></div></form>
+</main></div>
+</template>
+<noscript>Turn on JavaScript to see this page.</noscript>
+<script src="../../assets/app.js"></script>
+<script src="../../assets/pages/AdminGraduation.js"></script>
+</body>
+</html>
