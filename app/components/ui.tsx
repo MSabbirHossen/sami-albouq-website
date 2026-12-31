@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 
 export const page = 'mx-auto max-w-page px-6 pt-12 pb-20';
@@ -23,5 +24,13 @@ export function RowLink({ to, name, note }: { to: string; name: string; note: st
     <Link className={look} to={to} viewTransition>
       {content}
     </Link>
+  );
+}
+
+export function Fold({ open, children }: { open: boolean; children: ReactNode }) {
+  return (
+    <div className="fold" data-open={open}>
+      <div>{children}</div>
+    </div>
   );
 }
