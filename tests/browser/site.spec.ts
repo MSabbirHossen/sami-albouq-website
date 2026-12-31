@@ -60,3 +60,11 @@ test('keeps visitors out of the admin panel', async ({ page, request }) => {
   const data = await request.get('/admin/settings.data', { maxRedirects: 0 });
   expect(await data.text()).toContain('/admin/login');
 });
+
+test('changes page without a reload', async ({ page }) => {
+  await page.goto('/');
+  await page.evaluate(() => Object.assign(window, { stayed: true }));
+  await page.getByRole('link', { name: 'Courses' }).click();
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Courses');
+  expect(await page.evaluate(() => 'stayed' in window)).toBe(true);
+});
