@@ -37,3 +37,11 @@ for (const path of pages) {
     expect(problems).toEqual([]);
   });
 }
+
+for (const path of ['/nothing', `${course}/chapters/9`, `${course}/practice/nothing`]) {
+  test(`says that ${path} does not exist`, async ({ page }) => {
+    expect((await page.goto(path))?.status()).toBe(404);
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('This page does not exist');
+    await checkPage(page);
+  });
+}
