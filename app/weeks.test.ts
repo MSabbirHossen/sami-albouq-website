@@ -32,3 +32,14 @@ test('every deadline gets a week number', () => {
   expect(weeks.dueSentence('Midterm exam', { from: 7, to: 8 })).toBe('Midterm exam in weeks 7–8');
   expect(weeks.dueSentence('', { from: 1, to: 2 })).toBe('');
 });
+
+test('opens on this week, or the nearest one', () => {
+  const rows = [
+    { from: 1, to: 2 },
+    { from: 3, to: 4 },
+    { from: 6, to: 6 },
+  ];
+  expect([null, -3, 1, 4, 5, 6, 20].map((week) => weeks.openingRow(rows, week))).toEqual([
+    0, 0, 0, 1, 2, 2, 2,
+  ]);
+});

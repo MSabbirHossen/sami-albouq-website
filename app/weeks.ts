@@ -48,3 +48,10 @@ export function dueSentence(due: string, weeks: Weeks): string {
   if (work) return `${work} is due by the end of week ${weeks.to}`;
   return due.trim() && `${due.trim()} in ${weekName(weeks).toLowerCase()}`;
 }
+
+/* The row to open first: this week, else the nearest one. */
+export function openingRow(rows: Weeks[], week: number | null): number {
+  if (week === null || week < 1) return 0;
+  const next = rows.findIndex((row) => week <= row.to);
+  return next < 0 ? Math.max(0, rows.length - 1) : next;
+}
