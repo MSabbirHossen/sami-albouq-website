@@ -167,6 +167,16 @@
   stroke-dasharray: 0 2;
 }
 
+/* What is new on the page fades in. */
+.fade-in {
+  animation: fade 240ms ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
 /* Two pages cross-fade and the header stays still. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
