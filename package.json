@@ -14,7 +14,8 @@
     "typecheck": "react-router typegen && tsc",
     "test": "vitest run",
     "test:browser": "npm run build && playwright test",
-    "check": "npm run lint && npm run typecheck && npm test && npm run test:browser"
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:browser",
+    "setup": "node scripts/setup.mjs"
   },
   "dependencies": {
     "@fontsource-variable/jetbrains-mono": "^6.0.2",
