@@ -25,11 +25,12 @@ export async function loader() {
   ]);
   const dues = schedule.map((row) => row.due).filter(Boolean);
   const exams = dues.filter((due) => /exam/i.test(due)).length;
+  const course = courses.find((one) => one.id === 'programming' && one.status === 'open');
   return {
-    course: courses.find((one) => one.id === 'programming' && one.status === 'open'),
+    course,
     others: courses.filter((one) => one.id !== 'programming' || one.status !== 'open'),
     week,
-    rows: schedule.map((row) => {
+    rows: (course ? schedule : []).map((row) => {
       const chapter = chapters.find((one) => one.id === row.chapterId);
       const files = chapter ? materials(chapter) : [];
       const note = chapter
