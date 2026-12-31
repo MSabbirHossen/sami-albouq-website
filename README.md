@@ -48,6 +48,10 @@ The browser tests use databases of their own, in `.cloudflare/test-*`.
 
 Built with React, React Router, TypeScript, Tailwind CSS and Vite, for Cloudflare Workers with D1 (database) and R2 (files). Sign-in uses Better Auth. The decisions behind it are in [docs/plan.md](docs/plan.md).
 
+## Previews on Vercel
+
+Vercel deploys every branch to an address of its own, to look at and compare. It has no D1 or R2, so `vercel/cloudflare.ts` stands in for them: the content starts fresh with each new server, and changes made in the admin panel do not last. The link for the admin password is in the log of the deployment. The real site needs Cloudflare.
+
 ## Before launch
 
 1. Choose the hosting account and the address.
