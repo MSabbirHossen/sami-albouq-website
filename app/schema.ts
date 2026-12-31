@@ -31,3 +31,17 @@ export const scheduleRow = sqliteTable('schedule_row', {
   due: text().notNull().default(''),
   chapterId: integer('chapter_id'),
 });
+
+export const file = sqliteTable('file', {
+  id: text().primaryKey(),
+  chapterId: integer('chapter_id'),
+  type: text({ enum: ['slides', 'lab', 'sample'] }).notNull(),
+  name: text().notNull(),
+  fileName: text('file_name').notNull().default(''),
+  size: integer().notNull().default(0),
+  storageKey: text('storage_key'),
+  url: text(),
+  visible: flag().notNull().default(false),
+  createdAt: time('created_at').notNull(),
+  deletedAt: time('deleted_at'),
+});
