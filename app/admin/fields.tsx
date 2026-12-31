@@ -97,3 +97,32 @@ export function Cell({
     />
   );
 }
+
+export function Select({
+  label,
+  value,
+  onChange,
+  children,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  children: ReactNode;
+}) {
+  const id = useId();
+  return (
+    <div>
+      <label className="mb-1 block" htmlFor={id}>
+        {label}
+      </label>
+      <select
+        className="field"
+        id={id}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      >
+        {children}
+      </select>
+    </div>
+  );
+}
