@@ -190,3 +190,11 @@ export function Tabs({
     </div>
   );
 }
+
+/* A new list with one item changed. */
+export const put = <T,>(list: T[], index: number, part: Partial<T>): T[] =>
+  list.map((item, i) => (i === index ? { ...item, ...part } : item));
+
+export const without = <T,>(list: T[], index: number): T[] => list.filter((_, i) => i !== index);
+
+export const row = 'flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-line py-2.5';
