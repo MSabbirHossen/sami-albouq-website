@@ -187,3 +187,37 @@ test('practice: a draft is hidden, a published question is shown', async () => {
   await saved('Question deleted');
   expect((await student.goto(`${course}/practice/loop-practice`))?.status()).toBe(404);
 });
+
+test('week and announcements follow the first day of the semester', async () => {
+  await open('/admin/settings');
+  const today = new Date(new Date().toLocaleString('en-US', { timeZone: 'Asia/Riyadh' }));
+  today.setDate(today.getDate() - 28);
+  const day = today.toLocaleDateString('en-CA');
+  await page.getByLabel('First day of week 1').fill(day);
+  await page.getByRole('button', { name: 'Save settings' }).click();
+  await saved('Settings saved');
+  await student.goto('/');
+  await expect(student.getByText('this is week 5')).toBeVisible();
+  await expect(student.getByRole('heading', { level: 1 })).toHaveText('Selections');
+
+  await open('/admin/announcements/new');
+  await page.getByLabel('Title').fill('Midterm room');
+  await page.getByLabel('Message').fill('The midterm is in Room 12.');
+  await page.getByLabel('Link to a page').selectOption('schedule');
+  await page.getByLabel('At the start of a week').check();
+  await expect(page.getByLabel('Week', { exact: true })).toHaveValue('6');
+  await page.getByRole('button', { name: 'Schedule announcement' }).click();
+  await saved('Announcement scheduled');
+  await student.goto('/announcements');
+  await expect(student.getByText('Nothing posted yet')).toBeVisible();
+
+  await open('/admin');
+  await page.getByRole('button', { name: 'Go forward one week' }).click();
+  await expect(page.getByText('Students now see week 6: Selections')).toBeVisible();
+  await student.reload();
+  await student.getByRole('link', { name: 'Midterm room' }).click();
+  await expect(student.getByText('Week 6, Programming Fundamentals')).toBeVisible();
+  await student.getByRole('link', { name: 'Open schedule' }).click();
+  await expect(student).toHaveURL(`${course}/schedule`);
+  await expect(student.getByText('This week')).toBeVisible();
+});
