@@ -137,3 +137,15 @@ export async function setWeekOne(day: string | null) {
       : []),
   ]);
 }
+
+export function slug(text: string, taken: string[]): string {
+  const base =
+    text
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
+      .slice(0, 50) || 'page';
+  let name = base;
+  for (let n = 2; taken.includes(name); n++) name = `${base}-${n}`;
+  return name;
+}
