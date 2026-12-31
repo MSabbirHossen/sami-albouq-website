@@ -7,16 +7,26 @@ import {
   Scripts,
   ScrollRestoration,
 } from 'react-router';
+import { shouldRevalidate } from '~/admin/result';
 import type { Route } from './+types/root';
 import './app.css';
-import { ErrorPage, NotFoundPage } from './components/error-pages';
+import { ErrorPage, NotFoundPage, UpdatingPage } from './components/error-pages';
+import { PageLoader } from './components/page-loader';
 import { StudentShell } from './components/student-shell';
+import { readDocument } from './db.server';
+
+export { shouldRevalidate };
 
 export const links: Route.LinksFunction = () => [
   { rel: 'icon', href: '/favicon.ico', sizes: '32x32' },
   { rel: 'icon', href: '/favicon.svg', type: 'image/svg+xml' },
   { rel: 'apple-touch-icon', href: '/apple-touch-icon.png' },
 ];
+
+export async function loader() {
+  const { email, officeHours, room } = await readDocument('settings');
+  return { email, officeHours, room };
+}
 
 export function Layout({ children }: { children: ReactNode }) {
   return (
@@ -28,6 +38,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <meta name="robots" content="noindex" />
         <Meta />
         <Links />
+        <script src="/loader.js" />
       </head>
       <body>
         {children}
@@ -39,10 +50,18 @@ export function Layout({ children }: { children: ReactNode }) {
 }
 
 export default function App() {
-  return <Outlet />;
+  return (
+    <>
+      <PageLoader />
+      <Outlet />
+    </>
+  );
 }
 
-export function ErrorBoundary({ error }: Route.ErrorBoundaryProps) {
-  const missing = isRouteErrorResponse(error) && error.status === 404;
-  return <StudentShell>{missing ? <NotFoundPage /> : <ErrorPage error={error} />}</StudentShell>;
+export function ErrorBoundary({ error, loaderData }: Route.ErrorBoundaryProps) {
+  const status = isRouteErrorResponse(error) ? error.status : 500;
+  if (status === 503) return <UpdatingPage contact={loaderData} />;
+  return (
+    <StudentShell>{status === 404 ? <NotFoundPage /> : <ErrorPage error={error} />}</StudentShell>
+  );
 }
