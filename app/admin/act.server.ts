@@ -1,4 +1,6 @@
 import type * as z from 'zod';
+import { writeDocument } from '~/db.server';
+import { type DocumentKey, documents } from '~/documents';
 import type { Result } from './result';
 
 /* Something the admin can fix. Its message is shown on the page. */
@@ -27,4 +29,11 @@ export function act<T extends z.ZodType>(
   run: (value: z.infer<T>) => Promise<string | Response>,
 ) {
   return attempt(async () => run(check(schema, await request.json())));
+}
+
+export function saveDocument(request: Request, key: DocumentKey, message: string) {
+  return attempt(async () => {
+    await writeDocument(key, check(documents[key], await request.json()) as never);
+    return message;
+  });
 }
