@@ -159,3 +159,34 @@ export function Choice<T extends string>({
     </fieldset>
   );
 }
+
+export function Tabs({
+  label,
+  names,
+  current,
+  onPick,
+}: {
+  label: string;
+  names: string[];
+  current: number;
+  onPick: (index: number) => void;
+}) {
+  return (
+    // biome-ignore lint/a11y/useSemanticElements: a fieldset is for form fields
+    <div className="mb-6 flex flex-wrap gap-1.5" role="group" aria-label={label}>
+      {names.map((name, i) => (
+        <button
+          key={name}
+          className={`rounded-control px-4.5 py-3 font-medium ${
+            i === current ? 'bg-palm text-white' : 'bg-mist hover:bg-leaf'
+          }`}
+          type="button"
+          aria-pressed={i === current}
+          onClick={() => onPick(i)}
+        >
+          {name}
+        </button>
+      ))}
+    </div>
+  );
+}
