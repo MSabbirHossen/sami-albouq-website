@@ -41,3 +41,10 @@ export function weekNumbers({ from, to }: Weeks): string {
 export function weekName(weeks: Weeks): string {
   return `${weeks.from === weeks.to ? 'Week' : 'Weeks'} ${weekNumbers(weeks)}`;
 }
+
+/* "Assignment 1 due" becomes a sentence with its week, as every deadline needs one. */
+export function dueSentence(due: string, weeks: Weeks): string {
+  const work = /^(.+?) due$/i.exec(due.trim())?.[1];
+  if (work) return `${work} is due by the end of week ${weeks.to}`;
+  return due.trim() && `${due.trim()} in ${weekName(weeks).toLowerCase()}`;
+}

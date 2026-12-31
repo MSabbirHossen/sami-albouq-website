@@ -24,3 +24,11 @@ test('reads weeks as people type them', () => {
     expect(weeks.parseWeeks(wrong), wrong).toBeNull();
   }
 });
+
+test('every deadline gets a week number', () => {
+  expect(weeks.dueSentence('Assignment 1 due', { from: 3, to: 4 })).toBe(
+    'Assignment 1 is due by the end of week 4',
+  );
+  expect(weeks.dueSentence('Midterm exam', { from: 7, to: 8 })).toBe('Midterm exam in weeks 7–8');
+  expect(weeks.dueSentence('', { from: 1, to: 2 })).toBe('');
+});
