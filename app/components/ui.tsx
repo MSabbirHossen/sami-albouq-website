@@ -44,3 +44,12 @@ export function Code({ children, output }: { children: string; output?: boolean 
     </pre>
   );
 }
+
+export function Wide({ label, children }: { label: string; children: ReactNode }) {
+  return (
+    // biome-ignore lint/a11y/noNoninteractiveTabindex: lets the keyboard scroll it
+    <section className="overflow-x-auto" aria-label={label} tabIndex={0}>
+      {children}
+    </section>
+  );
+}
