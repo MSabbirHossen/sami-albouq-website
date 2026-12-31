@@ -1,5 +1,5 @@
 import { expect, test } from '@playwright/test';
-import { checkPage } from './check-page';
+import { checkPage, phone } from './check-page';
 
 const course = '/courses/programming';
 const pages = [
@@ -75,4 +75,26 @@ test('marks the open course tab', async ({ page }) => {
   await expect(tab).toHaveText('Practice');
   await page.goto(`${course}/chapters/3`);
   await expect(tab).toHaveText('Materials');
+});
+
+test('phone menu closes with Escape, a click outside and a new page', async ({ page }) => {
+  await page.setViewportSize(phone);
+  await page.goto('/about');
+  const menu = page.getByRole('navigation', { name: 'Main menu' });
+  const button = page.locator('header summary');
+
+  await button.click();
+  await expect(menu).toBeVisible();
+  await page.keyboard.press('Escape');
+  await expect(menu).toBeHidden();
+  await expect(button).toBeFocused();
+
+  await button.click();
+  await page.locator('footer').click({ position: { x: 5, y: 5 } });
+  await expect(menu).toBeHidden();
+
+  await button.click();
+  await menu.getByRole('link', { name: 'Contact' }).click();
+  await expect(page).toHaveURL('/contact');
+  await expect(menu).toBeHidden();
 });
