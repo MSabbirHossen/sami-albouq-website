@@ -1,4 +1,13 @@
-import { Link, Outlet, useLocation } from 'react-router';
+import { Link, Outlet, useLocation, useMatch } from 'react-router';
+import { ClosedCourse } from '~/components/closed-course';
+import { page } from '~/components/ui';
+import { getCourse } from '~/content.server';
+import type { Route } from './+types/course-layout';
+
+export async function loader() {
+  const { name, status } = await getCourse('programming');
+  return { name, open: status === 'open' };
+}
 
 const base = '/courses/programming';
 const tabs = [
@@ -11,16 +20,32 @@ const tabs = [
   { to: `${base}/syllabus`, name: 'Syllabus' },
 ];
 
-export default function CourseLayout() {
+export default function CourseLayout({ loaderData }: Route.ComponentProps) {
   const path = useLocation().pathname;
   // Chapters have no tab of their own, so they belong to the first one.
   const current = tabs.slice(1).find((tab) => `${path}/`.startsWith(`${tab.to}/`)) ?? tabs[0];
+  const inPractice = useMatch('/courses/programming/practice/:set');
+  if (!loaderData.open) {
+    return (
+      <main className={page}>
+        <ClosedCourse name={loaderData.name} />
+      </main>
+    );
+  }
+  // Answering questions gets the whole page, without the course bar.
+  if (inPractice) {
+    return (
+      <main className={page}>
+        <Outlet />
+      </main>
+    );
+  }
   return (
     <>
-      <section aria-label="Programming Fundamentals" className="-mt-px bg-palm text-white">
+      <section aria-label={loaderData.name} className="-mt-px bg-palm text-white">
         <div className="mx-auto max-w-page px-6 pt-8 pb-6">
           <p className="text-[clamp(32px,4.4vw,48px)]/[1.12] font-medium tracking-[-0.02em]">
-            Programming Fundamentals
+            {loaderData.name}
           </p>
           <nav aria-label="Course" className="mt-7 flex flex-wrap gap-1">
             {tabs.map((tab) => (
@@ -41,7 +66,7 @@ export default function CourseLayout() {
           </nav>
         </div>
       </section>
-      <main className="mx-auto max-w-page px-6 pt-12 pb-20">
+      <main className={page}>
         <Outlet />
       </main>
     </>
