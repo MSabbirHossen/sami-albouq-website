@@ -221,3 +221,13 @@ test('week and announcements follow the first day of the semester', async () => 
   await expect(student).toHaveURL(`${course}/schedule`);
   await expect(student.getByText('This week')).toBeVisible();
 });
+
+test('syllabus must add up to 100%', async () => {
+  await open('/admin/syllabus');
+  await page.getByLabel('Final exam').fill('50');
+  await page.getByRole('button', { name: 'Save syllabus' }).click();
+  await expect(page.getByRole('alert')).toContainText('100');
+  await page.getByLabel('Midterm exam').fill('10');
+  await page.getByRole('button', { name: 'Save syllabus' }).click();
+  await saved('Syllabus saved');
+});
