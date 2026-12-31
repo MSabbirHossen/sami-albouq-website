@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
+import { useContact } from './contact';
 import { FoldMenu } from './fold-menu';
 import { Mark } from './logo';
 
@@ -15,13 +16,15 @@ const pages = [
 const onPalm = 'text-white no-underline hover:text-pale-palm';
 
 export function StudentShell({ children }: { children: ReactNode }) {
+  const contact = useContact();
   return (
     <div className="flex min-h-dvh flex-col">
-      <header className="site-header relative z-5 bg-palm">
+      <header className="site-header relative z-5 bg-palm" data-logo-area>
         <div className="mx-auto flex max-w-page items-center justify-between gap-x-8 gap-y-2 px-6 py-5">
           <Link
             className={`inline-flex items-center gap-[.6em] py-2.5 text-lg font-medium ${onPalm}`}
             to="/"
+            data-logo
             viewTransition
           >
             <Mark />
@@ -65,8 +68,12 @@ export function StudentShell({ children }: { children: ReactNode }) {
             <span className="text-moss">Islamic University of Madinah</span>
           </div>
           <div>
-            Office hours: Tuesday, 10:00 AM to 12:00 PM, Room 303
-            <br />
+            {contact && (
+              <>
+                Office hours: {contact.officeHours}, {contact.room.split(',')[0]}
+                <br />
+              </>
+            )}
             <Link className="inline-block py-2.5" to="/contact" viewTransition>
               Contact Dr. Albouq
             </Link>
