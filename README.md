@@ -11,10 +11,13 @@ Needs Node 22.22 or newer.
 
 ```bash
 npm install
+npm run setup
 npm run dev
 ```
 
-Then open http://localhost:5173.
+Then open http://localhost:5173. `npm run setup` makes a `.env` file and a local database with the first content. Run it again after pulling new migrations; it keeps your data.
+
+To open the admin panel, go to `/admin/reset`, enter the `ADMIN_EMAIL` from `.env`, and follow the link that `npm run dev` prints in the terminal.
 
 | Command                | What it does                                                             |
 | ---------------------- | ------------------------------------------------------------------------ |
@@ -24,25 +27,23 @@ Then open http://localhost:5173.
 | `npm test`             | Unit tests                                                               |
 | `npm run test:browser` | Builds the site and tests it in Google Chrome, with accessibility checks |
 
+The browser tests use databases of their own, in `.cloudflare/test-*`.
+
 ## What is here
 
-| Path                                     | What it holds                                       |
-| ---------------------------------------- | --------------------------------------------------- |
-| `app/routes.ts`                          | Every address of the site                           |
-| `app/page-titles.ts`                     | Titles of the pages that are not built yet          |
-| `app/routes/`                            | Pages and the layouts around them                   |
-| `app/components/`                        | Parts that several pages share                      |
-| `app/content/`                           | Course content, until there is a database           |
-| `app/app.css`                            | The design system: colors, type, corners and motion |
-| `app/old-addresses.ts`                   | Where addresses of the old site go now              |
-| `app/auth.server.ts`                     | Who may open the admin panel                        |
-| `workers/app.ts`, `cloudflare.config.ts` | The server and its settings                         |
+| Path                                     | What it holds                                                 |
+| ---------------------------------------- | ------------------------------------------------------------- |
+| `app/routes.ts`                          | Every address of the site                                     |
+| `app/routes/`, `app/routes/admin/`       | Student pages and admin pages                                 |
+| `app/components/`                        | Parts that several pages share                                |
+| `app/admin/`                             | The editor, dialogs, fields and storage of the admin panel    |
+| `app/content.server.ts`                  | What students may see. Hidden and deleted things stop here    |
+| `app/schema.ts`, `migrations/`           | The database. Change both together, with a new migration      |
+| `app/documents.ts`                       | The shape and limits of settings and pages edited as one form |
+| `app/auth.server.ts`                     | Sign-in, and who may open the admin panel                     |
+| `app/weeks.ts`, `app/text.ts`            | Rules for weeks, file names and practice text                 |
+| `app/app.css`, `public/loader.js`        | The design system and the page loader                         |
+| `app/old-addresses.ts`                   | Where addresses of the old site go now                        |
+| `workers/app.ts`, `cloudflare.config.ts` | The server and its settings                                   |
 
-Built with React, React Router, TypeScript, Tailwind CSS and Vite, for Cloudflare Workers.
-
-## Not decided yet
-
-- Hosting. The database, file storage and sign-in wait for this. Until then the built site keeps everyone out of `/admin`, and only `npm run dev` opens it.
-- The course code (CCS 3230 or CCS 3271) and the public email (`salbouq@` or `salbouq1@`).
-
-The site asks search engines not to list it. Remove that line in `app/root.tsx` at launch.
+Built with React, React Router, TypeScript, Tailwind CSS and Vite, for Cloudflare Workers with D1 (database) and R2 (files). Sign-in uses Better Auth. The decisions behind it are in [docs/plan.md](docs/plan.md).
