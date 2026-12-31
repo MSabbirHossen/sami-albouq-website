@@ -175,3 +175,11 @@ test('files: opens a known one and explains a missing one', async ({ page, reque
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('This file is not available');
   await checkPage(page);
 });
+
+test('committee work opens on the about page', async ({ page }) => {
+  await page.goto('/about');
+  const list = page.getByText(/^Chair, Technical Committee/);
+  await expect(list).toBeHidden();
+  await page.getByRole('button', { name: /Show committee work/ }).click();
+  await expect(list).toBeVisible();
+});
