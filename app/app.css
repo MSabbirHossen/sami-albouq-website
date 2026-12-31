@@ -200,6 +200,39 @@
   }
 }
 
+/* A part that opens and closes by growing. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms ease,
+    visibility 280ms;
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.fold :focus-visible {
+  outline-offset: -3px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
 /* Two pages cross-fade and the header stays still. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
