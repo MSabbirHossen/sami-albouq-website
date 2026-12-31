@@ -55,3 +55,15 @@ export function openingRow(rows: Weeks[], week: number | null): number {
   const next = rows.findIndex((row) => week <= row.to);
   return next < 0 ? Math.max(0, rows.length - 1) : next;
 }
+
+/* When something was posted: a week of this semester, or else a date. */
+export function postedWhen(day: string, weekOne: string | null): string {
+  const week = weekOne ? weekOf(day, weekOne) : 0;
+  if (week >= 1 && week <= LAST_WEEK) return `Week ${week}`;
+  return new Date(day).toLocaleDateString('en-GB', {
+    day: 'numeric',
+    month: 'long',
+    year: 'numeric',
+    timeZone: 'UTC',
+  });
+}

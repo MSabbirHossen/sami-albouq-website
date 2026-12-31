@@ -43,3 +43,9 @@ test('opens on this week, or the nearest one', () => {
     0, 0, 0, 1, 2, 2, 2,
   ]);
 });
+
+test('names the week or the date of a post', () => {
+  expect(weeks.postedWhen('2027-01-03', '2026-12-27')).toBe('Week 2');
+  expect(weeks.postedWhen('2026-09-01', '2026-12-27')).toBe('1 September 2026');
+  expect(weeks.postedWhen('2026-09-01', null)).toBe('1 September 2026');
+});
