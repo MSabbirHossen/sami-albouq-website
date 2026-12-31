@@ -115,3 +115,11 @@ export function comingNote(one: Chapter) {
     ? `Slides and labs will be added before week ${one.weeks.from}.`
     : 'Slides and labs will be added here.';
 }
+
+export async function sampleFolder() {
+  const [sample] = await db
+    .select({ id: file.id })
+    .from(file)
+    .where(and(eq(file.type, 'sample'), eq(file.visible, true), isNull(file.deletedAt)));
+  return sample ? `/files/${sample.id}` : null;
+}
