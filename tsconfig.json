@@ -1,6 +1,6 @@
 {
-  "include": ["**/*", ".react-router/types/**/*"],
-  "exclude": ["node_modules", "build", ".cloudflare"],
+  "include": ["**/*", ".react-router/types/**/*", ".cloudflare/types/index.d.ts"],
+  "exclude": ["node_modules", "build"],
   "compilerOptions": {
     "lib": ["DOM", "DOM.Iterable", "ES2023"],
     "types": ["node", "vite/client"],
