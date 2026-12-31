@@ -68,6 +68,58 @@
   }
 }
 
+@layer components {
+  .page-title {
+    @apply text-[clamp(32px,4.4vw,48px)]/[1.12] tracking-[-0.02em];
+  }
+  .section-title {
+    @apply text-[30px]/[1.2] tracking-[-0.01em];
+  }
+  .button {
+    @apply inline-block rounded-control border border-palm bg-palm px-4.75 py-2.75 text-center font-medium text-white no-underline hover:bg-palm-mid hover:text-white disabled:opacity-40;
+  }
+  .button.quiet {
+    @apply bg-white text-palm hover:bg-mist;
+  }
+  .button.on-palm {
+    @apply border-white bg-white text-palm hover:bg-pale-palm;
+  }
+  .button.danger {
+    @apply border-brick bg-brick hover:bg-ink;
+  }
+  .button.quiet.danger {
+    @apply bg-white text-brick hover:bg-mist;
+  }
+  .field {
+    @apply w-full min-w-0 rounded-control border border-field bg-white px-3 py-2.5;
+  }
+  .tag {
+    @apply inline-block rounded-block px-2.5 py-0.75 whitespace-nowrap;
+  }
+  .code {
+    @apply overflow-x-auto rounded-block bg-ink p-5 font-mono text-[15px]/[1.7] text-mist;
+  }
+  .output {
+    @apply overflow-x-auto rounded-block bg-mist px-5 py-4.5 font-mono text-base/[1.6];
+  }
+  .table {
+    @apply w-full min-w-140 border-separate border-spacing-0 text-left;
+  }
+  .table.fit {
+    @apply min-w-0;
+  }
+  .table th,
+  .table td {
+    @apply border-b border-line py-3 pr-4 align-top font-normal;
+  }
+  .table thead th {
+    @apply border-b-2 border-palm font-medium;
+  }
+  .table tbody th {
+    @apply font-medium;
+  }
+}
+
 /* Two pages cross-fade and the header stays still. */
 ::view-transition-old(root),
 ::view-transition-new(root) {
@@ -82,6 +134,7 @@
   *,
   ::before,
   ::after,
+  ::backdrop,
   ::view-transition-group(*),
   ::view-transition-old(*),
   ::view-transition-new(*) {
