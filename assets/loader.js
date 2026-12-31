@@ -56,6 +56,7 @@
     clearTimeout(timer);
     if (!now) return;
     now.done = true;
+    if (now.logo) now.logo.style.visibility = '';
     now.box.remove();
     now = null;
     SKIP.forEach(type => removeEventListener(type, fade));
@@ -88,6 +89,8 @@
     const how = { duration: 520, easing: 'cubic-bezier(.65,0,.15,1)', fill: 'forwards' };
     box.style.pointerEvents = 'none';
     box.querySelector('.track').remove();
+    now.logo = logo; // hidden until the moving mark lands on it
+    logo.style.visibility = 'hidden';
     leave([
       box.animate({ clipPath: ['inset(0px 0px 0px 0px)', `inset(${inset})`] }, how),
       // The page's own green is under the sheet by now, so the name beside the logo fades in.
