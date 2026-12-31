@@ -1,4 +1,6 @@
 import { env } from 'cloudflare:workers';
+import { and, eq, lt } from 'drizzle-orm';
+import { db } from '~/db.server';
 import * as schema from '~/schema';
 import { extension } from '~/text';
 import { Problem } from './act.server';
@@ -41,4 +43,22 @@ export function oldVersion(file: NewFile): NewFile {
     visible: false,
     deletedAt: new Date(),
   };
+}
+
+export async function eraseFiles(files: { id: string; storageKey: string | null }[]) {
+  for (const { id, storageKey } of files) {
+    // The row goes last: if storage fails, the file is still listed and can be erased again.
+    if (storageKey) await env.FILES.delete(storageKey);
+    await db.delete(schema.file).where(eq(schema.file.id, id));
+  }
+}
+
+export async function eraseExpired() {
+  const limit = new Date(Date.now() - KEEP_DAYS * DAY);
+  const { file, question, announcement } = schema;
+  await eraseFiles(await db.select().from(file).where(lt(file.deletedAt, limit)));
+  await db.batch([
+    db.delete(question).where(lt(question.deletedAt, limit)),
+    db.delete(announcement).where(lt(announcement.deletedAt, limit)),
+  ]);
 }
