@@ -78,3 +78,11 @@ export async function requireAdmin({ request }: { request: Request }) {
   const next = pathname === '/admin' ? '' : `?next=${encodeURIComponent(pathname)}`;
   throw redirect(`/admin/login${next}`);
 }
+
+export async function signIn(request: Request, email: string, password: string, next: string) {
+  const result = await call(request, '/sign-in/email', { email, password });
+  if (result.status === 429) return TOO_OFTEN;
+  if (!result.ok) return 'The email or the password is not right.';
+  const inside = next === '/admin' || next.startsWith('/admin/');
+  throw redirect(inside ? next : '/admin', withCookies(result.cookies));
+}
