@@ -183,3 +183,9 @@ test('committee work opens on the about page', async ({ page }) => {
   await page.getByRole('button', { name: /Show committee work/ }).click();
   await expect(list).toBeVisible();
 });
+
+test('sends the security headers', async ({ request }) => {
+  const headers = (await request.get('/')).headers();
+  expect(headers['content-security-policy']).toContain("frame-ancestors 'none'");
+  expect(headers['x-content-type-options']).toBe('nosniff');
+});
