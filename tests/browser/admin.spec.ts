@@ -246,6 +246,25 @@ test('practice set: asks before leaving, whichever set was changed', async () =>
   await expect(page.getByText('Check question 3')).toBeVisible();
 });
 
+test('a hidden course is gone for students', async () => {
+  const choose = async (label: string) => {
+    await open('/admin/courses/programming');
+    await page.getByLabel(label).check();
+    await page.getByRole('button', { name: 'Save course' }).click();
+    await saved('Course saved');
+  };
+  await choose('Hidden');
+  const answer = await student.goto(`${course}/chapters/1`);
+  expect(answer?.status()).toBe(404);
+  expect(await answer?.text()).not.toContain('Elementary Programming');
+  await student.goto('/');
+  await expect(student.getByRole('heading', { level: 1 })).toHaveText('Courses by Dr. Sami Albouq');
+  await choose('Not open yet, with a short note');
+  await student.goto(course);
+  await expect(student.getByText('This course is not open yet.')).toBeVisible();
+  await choose('Open, with all visible files');
+});
+
 test('courses: a new one is listed as not open yet', async () => {
   await open('/admin/courses/new');
   await page.getByLabel('Course name').fill('Data Structures');
