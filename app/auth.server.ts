@@ -112,3 +112,24 @@ export async function requestReset(request: Request, email: string) {
   const { status } = await call(request, '/request-password-reset', { email: address });
   return status === 429 ? TOO_OFTEN : null;
 }
+
+export async function resetPassword(request: Request, token: string, newPassword: string) {
+  const { ok, status } = await call(request, '/reset-password', { token, newPassword });
+  if (status === 429) return TOO_OFTEN;
+  return ok ? null : 'This link no longer works. Ask for a new one.';
+}
+
+export async function changePassword(
+  request: Request,
+  currentPassword: string,
+  newPassword: string,
+) {
+  const result = await call(request, '/change-password', {
+    currentPassword,
+    newPassword,
+    revokeOtherSessions: true,
+  });
+  if (result.status === 429) return { error: TOO_OFTEN };
+  if (!result.ok) return { error: 'The current password is not right.' };
+  return { init: withCookies(result.cookies) };
+}
