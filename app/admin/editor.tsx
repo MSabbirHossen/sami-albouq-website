@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from 'react';
+import { type ReactNode, useCallback, useEffect, useRef, useState } from 'react';
 import { useBeforeUnload, useBlocker, useFetcher } from 'react-router';
 import { Dialog } from './dialog';
 import type { Result } from './result';
@@ -118,5 +118,45 @@ export function LeaveGuard({
         </button>
       </div>
     </Dialog>
+  );
+}
+
+/* A form with its save button, the server's answer and the question before leaving. */
+export function EditorForm({
+  editor,
+  what,
+  onSave,
+  button,
+  more,
+  className,
+  children,
+}: {
+  editor: Editor;
+  what: string;
+  onSave: () => void;
+  button: string;
+  more?: ReactNode;
+  className?: string;
+  children: ReactNode;
+}) {
+  return (
+    <form
+      className={className}
+      noValidate
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave();
+      }}
+    >
+      {children}
+      <div className="mt-6 flex flex-wrap items-center gap-3">
+        <button className="button" type="submit" disabled={editor.busy}>
+          {button}
+        </button>
+        {more}
+        <Answer editor={editor} />
+      </div>
+      <LeaveGuard editor={editor} what={what} onSave={onSave} />
+    </form>
   );
 }
