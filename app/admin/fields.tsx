@@ -69,3 +69,31 @@ export function Field({ label, value, onChange, rows, hint, code, type }: FieldP
     </div>
   );
 }
+
+/* A field in a row. Its name is read out, but not drawn. */
+export function Cell({
+  label,
+  value,
+  onChange,
+  className = '',
+  placeholder,
+  list,
+}: {
+  label: string;
+  value: string;
+  onChange: (value: string) => void;
+  className?: string;
+  placeholder?: string;
+  list?: string;
+}) {
+  return (
+    <input
+      className={`field ${className}`}
+      aria-label={label}
+      placeholder={placeholder}
+      list={list}
+      value={value}
+      onChange={(event) => onChange(event.target.value)}
+    />
+  );
+}
