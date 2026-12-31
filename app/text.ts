@@ -16,3 +16,16 @@ export function countLabels(labels: string[]): number {
     return sum + (match ? Math.max(1, Number(match[2]) - Number(match[1]) + 1) : 1);
   }, 0);
 }
+
+export type Steps = { head: string[]; rows: string[][] } | { list: string[] } | null;
+
+/* One step per line. With " | " between columns it is a table and its first line is the heading. */
+export function readSteps(text: string): Steps {
+  const all = lines(text);
+  if (!all.length) return null;
+  if (!all.some((line) => line.includes(' | '))) return { list: all };
+  const rows = all.map((line) => line.split(' | ').map((cell) => cell.trim()));
+  const width = Math.max(...rows.map((row) => row.length));
+  const [head, ...rest] = rows.map((row) => [...row, ...Array(width - row.length).fill('')]);
+  return { head, rows: rest };
+}
