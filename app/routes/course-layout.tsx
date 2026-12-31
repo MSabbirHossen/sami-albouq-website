@@ -4,6 +4,13 @@ import { page } from '~/components/ui';
 import { getCourse } from '~/content.server';
 import type { Route } from './+types/course-layout';
 
+/* Stops at a hidden course before any of its pages load their content. */
+export const middleware: Route.MiddlewareFunction[] = [
+  async () => {
+    await getCourse('programming');
+  },
+];
+
 export async function loader() {
   const { name, status } = await getCourse('programming');
   return { name, open: status === 'open' };
