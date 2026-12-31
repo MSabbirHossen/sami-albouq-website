@@ -70,3 +70,8 @@ CREATE TABLE announcement (
   post_on TEXT,
   deleted_at INTEGER
 );
+
+CREATE TABLE document (
+  key TEXT PRIMARY KEY,
+  value TEXT NOT NULL
+);

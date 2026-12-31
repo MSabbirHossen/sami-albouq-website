@@ -79,3 +79,8 @@ export const announcement = sqliteTable('announcement', {
   postOn: text('post_on'), // empty for a draft
   deletedAt: time('deleted_at'),
 });
+
+export const document = sqliteTable('document', {
+  key: text().primaryKey(),
+  value: text({ mode: 'json' }).notNull(),
+});
