@@ -25,3 +25,19 @@ export function weekOf(day: string, weekOne: string): number {
 export function startOfWeek(week: number, weekOne: string): string {
   return addDays(weekOne, (week - 1) * 7);
 }
+
+export function parseWeeks(text: string): Weeks | null {
+  const match = /^\s*(\d{1,2})(?:\s*[–-]\s*(\d{1,2}))?\s*$/.exec(text);
+  if (!match) return null;
+  const from = Number(match[1]);
+  const to = Number(match[2] ?? match[1]);
+  return from >= 1 && to >= from && to <= 52 ? { from, to } : null;
+}
+
+export function weekNumbers({ from, to }: Weeks): string {
+  return from === to ? String(from) : `${from}–${to}`;
+}
+
+export function weekName(weeks: Weeks): string {
+  return `${weeks.from === weeks.to ? 'Week' : 'Weeks'} ${weekNumbers(weeks)}`;
+}
