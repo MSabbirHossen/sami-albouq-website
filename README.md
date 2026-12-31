@@ -47,3 +47,13 @@ The browser tests use databases of their own, in `.cloudflare/test-*`.
 | `workers/app.ts`, `cloudflare.config.ts` | The server and its settings                                   |
 
 Built with React, React Router, TypeScript, Tailwind CSS and Vite, for Cloudflare Workers with D1 (database) and R2 (files). Sign-in uses Better Auth. The decisions behind it are in [docs/plan.md](docs/plan.md).
+
+## Before launch
+
+1. Choose the hosting account and the address.
+2. Create the database and the file storage. Put the real database id in `cloudflare.config.ts` and `scripts/setup.mjs`, and apply the migrations to it.
+3. Set the secrets `ADMIN_EMAIL` and `AUTH_SECRET`, and `BETTER_AUTH_URL` with the final address.
+4. Connect an email service in `app/email.server.ts`. Until then nobody can set a password on the live site.
+5. Confirm the course code (CCS 3230 or CCS 3271) and the public email (`salbouq@` or `salbouq1@`).
+6. Set the first day of week 1 in Settings.
+7. Remove the `noindex` line in `app/root.tsx`, so search engines can list the site.
