@@ -2,7 +2,7 @@
 
 The course website, in development. The approved look and behavior are in the design proposal:
 
-- Live preview: https://msabbirhossen.github.io/sami-albouq-website/
+- Live preview: https://sabb1rhossen.github.io/sami-albouq-website/
 - Its code: the `proposal` branch. Do not merge that branch here. To reuse a file, run `git checkout proposal -- <path>`.
 
 ## Run it
