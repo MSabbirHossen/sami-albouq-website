@@ -1,0 +1,11 @@
+.DS_Store
+.env*
+.dev.vars*
+node_modules/
+.cloudflare/
+.react-router/
+.wrangler/
+test-results/
+playwright-report/
+.vercel/
+build/

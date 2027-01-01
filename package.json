@@ -1,0 +1,50 @@
+{
+  "name": "sami-albouq-website",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=22.22.0"
+  },
+  "scripts": {
+    "dev": "react-router dev",
+    "build": "react-router build",
+    "preview": "vite preview",
+    "lint": "biome check .",
+    "format": "biome check --write .",
+    "typecheck": "react-router typegen && tsc",
+    "test": "vitest run",
+    "test:browser": "npm run build && playwright test",
+    "check": "npm run lint && npm run typecheck && npm test && npm run test:browser",
+    "setup": "node scripts/setup.mjs"
+  },
+  "dependencies": {
+    "@fontsource-variable/jetbrains-mono": "^6.0.2",
+    "@fontsource-variable/readex-pro": "^6.0.2",
+    "better-auth": "^1.7.32",
+    "drizzle-orm": "^0.45.4",
+    "isbot": "^5.2.11",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-router": "^8.5.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@biomejs/biome": "^2.6.12",
+    "@cloudflare/vite-plugin": "^2.2.3",
+    "@playwright/test": "^1.66.1",
+    "@react-router/dev": "^8.5.5",
+    "@tailwindcss/vite": "^4.3.5",
+    "@types/node": "^24.19.5",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "cf": "^1.4.0",
+    "tailwindcss": "^4.3.5",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  },
+  "overrides": {
+    "ws": "8.23.4"
+  }
+}

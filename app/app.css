@@ -1,0 +1,267 @@
+@import "tailwindcss";
+@import "@fontsource-variable/readex-pro";
+@import "@fontsource-variable/jetbrains-mono";
+
+/* The design system. Tailwind's own colors, corners and breakpoints are off,
+   so a page can only use what is listed here. */
+@theme {
+  --font-sans: "Readex Pro Variable", sans-serif;
+  --font-mono: "JetBrains Mono Variable", monospace;
+
+  --color-*: initial;
+  --color-palm: #0b4f3f; /* header, main buttons, links, selected items */
+  --color-ink: #12241e; /* text, code background */
+  --color-moss: #44574f; /* secondary text */
+  --color-amber: #f2b33d; /* only deadlines, exams and things waiting on you */
+  --color-brick: #a3261b; /* errors and permanent deletion */
+  --color-mist: #edf3f0; /* quiet panels, output boxes */
+  --color-white: #ffffff;
+  --color-palm-line: #4b8171; /* lines on palm */
+  --color-palm-mid: #2d7362; /* second step in charts */
+  --color-sage: #a9cdbf; /* third step in charts, outlines on palm */
+  --color-pale-palm: #cfe3da; /* secondary text on palm */
+  --color-leaf: #d5e6de; /* selected row, visible status */
+  --color-line: #cbd8d2; /* row dividers */
+  --color-field: #6b8078; /* input borders */
+  --color-pale-amber: #fbe3b3; /* schedule fields with a deadline */
+
+  --radius-*: initial;
+  --radius-inline: 6px; /* file names inside a sentence */
+  --radius-control: 10px; /* buttons, fields, tabs, menu and list items */
+  --radius-block: 14px; /* code, output, weeks in the semester strip */
+  --radius-panel: 18px; /* panels, cards, dialogs, previews */
+
+  /* Below this both menus fold behind a Menu button and columns stack. */
+  --breakpoint-*: initial;
+  --breakpoint-wide: 761px;
+
+  --container-page: 1208px; /* 1160 px of content and 24 px at each side */
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: ease;
+}
+
+@layer base {
+  body {
+    @apply bg-white font-sans text-base/[1.55] text-ink;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-medium;
+  }
+  a {
+    @apply text-palm underline transition-colors hover:text-ink;
+  }
+  button,
+  summary {
+    @apply cursor-pointer transition-colors;
+  }
+  summary {
+    @apply list-none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-amber);
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  .page-title {
+    @apply text-[clamp(32px,4.4vw,48px)]/[1.12] tracking-[-0.02em];
+  }
+  .section-title {
+    @apply text-[30px]/[1.2] tracking-[-0.01em];
+  }
+  .button {
+    @apply inline-block rounded-control border border-palm bg-palm px-4.75 py-2.75 text-center font-medium text-white no-underline hover:bg-palm-mid hover:text-white disabled:opacity-40;
+  }
+  .button.quiet {
+    @apply bg-white text-palm hover:bg-mist;
+  }
+  .button.on-palm {
+    @apply border-white bg-white text-palm hover:bg-pale-palm;
+  }
+  .button.danger {
+    @apply border-brick bg-brick hover:bg-ink;
+  }
+  .button.quiet.danger {
+    @apply bg-white text-brick hover:bg-mist;
+  }
+  .field {
+    @apply w-full min-w-0 rounded-control border border-field bg-white px-3 py-2.5;
+  }
+  .tag {
+    @apply inline-block rounded-block px-2.5 py-0.75 whitespace-nowrap;
+  }
+  .code {
+    @apply overflow-x-auto rounded-block bg-ink p-5 font-mono text-[15px]/[1.7] text-mist;
+  }
+  .output {
+    @apply overflow-x-auto rounded-block bg-mist px-5 py-4.5 font-mono text-base/[1.6];
+  }
+  .table {
+    @apply w-full min-w-140 border-separate border-spacing-0 text-left;
+  }
+  .table.fit {
+    @apply min-w-0;
+  }
+  .table th,
+  .table td {
+    @apply border-b border-line py-3 pr-4 align-top font-normal;
+  }
+  .table thead th {
+    @apply border-b-2 border-palm font-medium;
+  }
+  .table tbody th {
+    @apply font-medium;
+  }
+}
+
+input[type="file"]::file-selector-button {
+  margin-right: 12px;
+  padding: 9px 14px;
+  border: 1px solid var(--color-palm);
+  border-radius: var(--radius-control);
+  font-weight: 500;
+  color: var(--color-palm);
+  background: var(--color-white);
+}
+
+/* How far an upload is. */
+.bar {
+  appearance: none;
+  width: 100%;
+  height: 8px;
+  border: 0;
+  border-radius: 999px;
+  overflow: hidden;
+  background: var(--color-leaf);
+}
+.bar::-webkit-progress-bar {
+  background: var(--color-leaf);
+}
+.bar::-webkit-progress-value {
+  background: var(--color-palm);
+}
+.bar::-moz-progress-bar {
+  background: var(--color-palm);
+}
+
+/* The page loader, drawn by public/loader.js. */
+.loader {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: grid;
+  place-items: center;
+  background: var(--color-palm);
+  color: var(--color-white);
+}
+.loader-mark {
+  width: auto;
+  height: clamp(88px, 14vw, 128px);
+  transform-origin: 0 0;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 6.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.loader-mark .track {
+  stroke: #4b8171;
+}
+.loader-mark .ink {
+  stroke-dasharray: 0 2;
+}
+
+/* A question in front of the page. */
+.dialog {
+  margin: auto;
+  width: min(480px, calc(100% - 40px));
+  padding: 28px;
+  border-radius: var(--radius-panel);
+  color: var(--color-ink);
+  background: var(--color-white);
+}
+.dialog[open] {
+  animation: rise 240ms ease-out;
+}
+.dialog::backdrop {
+  background: rgb(18 36 30 / 0.6);
+  animation: fade 240ms ease-out;
+}
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+}
+
+/* What is new on the page fades in. */
+.fade-in {
+  animation: fade 240ms ease-out;
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* A part that opens and closes by growing. */
+.fold {
+  display: grid;
+  grid-template-rows: 0fr;
+  visibility: hidden;
+  transition:
+    grid-template-rows 280ms ease,
+    visibility 280ms;
+}
+.fold[data-open="true"] {
+  grid-template-rows: 1fr;
+  visibility: visible;
+}
+.fold > div {
+  min-height: 0;
+  overflow: hidden;
+}
+.fold :focus-visible {
+  outline-offset: -3px;
+}
+
+@media print {
+  header,
+  footer,
+  .no-print {
+    display: none !important;
+  }
+  .fold {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+}
+
+/* Two pages cross-fade and the header stays still. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 200ms;
+}
+
+.site-header {
+  view-transition-name: site-header;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after,
+  ::backdrop,
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+    transition: none !important;
+  }
+}
