@@ -3,8 +3,8 @@
 A clickable front end for a new course website, with the plan inside it.
 This is a proposal, not the official site.
 
-- Live preview: https://msabbirhossen.github.io/sami-albouq-website/
-- Proposal and plan: https://msabbirhossen.github.io/sami-albouq-website/proposal/
+- Live preview: https://sabb1rhossen.github.io/sami-albouq-website/
+- Proposal and plan: https://sabb1rhossen.github.io/sami-albouq-website/proposal/
 
 ## What is here
 
